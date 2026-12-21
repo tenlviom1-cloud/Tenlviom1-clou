@@ -415,6 +415,19 @@ transition: all 0.3s ease;
     transform: translateY(0);
   }
 } 
+    /* Pulsacion luminosa del logotipo */
+.logo {
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px #168bff, 0 0 18px #087cff;
+  }
+  50% {
+    text-shadow: 0 0 14px #168bff, 0 0 28px #087cff;
+  }
+}
   </style>
 </head>
 
