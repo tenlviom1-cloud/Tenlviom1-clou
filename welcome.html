@@ -4,300 +4,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020817">
-<title>TENLVIOM1 CLOUD | The Future Is Open</title>
+<meta name="theme-color" content="#030817">
+<title>TENLVIOM1 CLOUD | Welcome</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  background: #020817;
-  color: #e8f7ff;
-  font-family: Arial, sans-serif;
+  min-height: 100dvh;
   overflow: hidden;
-}
-
-#universe {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.welcome {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 48%, #102b50 0%, #07152c 35%, #030817 75%);
+  color: #eefaff;
+  font-family: Arial, Helvetica, sans-serif;
   text-align: center;
-  padding: 24px;
+}
+
+.scene {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+  position: relative;
   isolation: isolate;
 }
 
-.eyebrow {
-  color: #76cfff;
-  font-size: 11px;
-  letter-spacing: 5px;
-  margin-bottom: 24px;
-  animation: fadeIn 2s ease both;
+.scene::before {
+  content: "";
+  position: absolute;
+  width: min(90vw, 650px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #087bff;
+  filter: blur(130px);
+  opacity: .13;
+  z-index: -1;
 }
 
 .brand {
-  color: #eafaff;
-  font-size: clamp(29px, 7vw, 58px);
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-shadow: 0 0 12px #168bff, 0 0 35px #087cff;
-  animation: brandAppear 1.8s ease both;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 700;
+  letter-spacing: .28em;
+  margin-bottom: 12px;
+  text-shadow: 0 0 22px #36baff88;
 }
 
-.brand span {
-  color: #39caff;
+.tagline {
+  color: #a9cce9;
+  font-size: 11px;
+  letter-spacing: .38em;
+  margin-bottom: 38px;
 }
 
-.core {
-  position: relative;
-  width: min(65vw, 270px);
+.portal-wrap {
+  width: min(76vw, 390px);
   aspect-ratio: 1;
-  margin: 42px 0;
+  perspective: 1000px;
+  position: relative;
   display: grid;
   place-items: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+.portal {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transform: rotateX(12deg);
+  background:
+    radial-gradient(circle,
+      #06152a 0%,
+      #0a2b50 34%,
+      #087dce 54%,
+      #64eaff 58%,
+      #07539b 62%,
+      #06162e 70%,
+      transparent 72%);
+  box-shadow:
+    0 0 22px #20bfff88,
+    0 0 65px #087bff66,
+    inset 0 0 35px #54dfff66;
 }
 
 .ring {
   position: absolute;
-  inset: 0;
-  border: 1px solid rgba(48, 177, 255, .75);
+  inset: 5%;
   border-radius: 50%;
-  box-shadow: 0 0 22px rgba(0, 136, 255, .35);
+  border: 2px solid #8ceeff;
+  box-shadow:
+    0 0 12px #42cfff,
+    inset 0 0 14px #42cfff88;
 }
 
-.ring-one {
-  animation: spin 12s linear infinite;
-  border-top: 3px solid #65dcff;
+.ring.one {
+  animation: rotate 18s linear infinite;
 }
 
-.ring-two {
-  inset: 13%;
-  border-style: dashed;
-  animation: spinReverse 18s linear infinite;
+.ring.two {
+  inset: 12%;
+  border-color: #168dff;
+  border-width: 5px;
+  border-style: double;
+  animation: rotate-reverse 24s linear infinite;
 }
 
-.ring-three {
-  inset: 27%;
-  border-width: 2px;
-  border-color: #b7efff;
-  box-shadow: 0 0 30px #087cff;
+.ring.three {
+  inset: 20%;
+  border-color: #d7fbff;
+  border-width: 1px;
+  opacity: .75;
   animation: pulse 3s ease-in-out infinite;
 }
 
-.core-light {
-  width: 22%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #b8f4ff;
-  box-shadow:
-    0 0 18px #fff,
-    0 0 45px #168bff,
-    0 0 90px #087cff;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.orbit-dot {
+.core {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #fff;
+  inset: 29%;
   border-radius: 50%;
-  box-shadow: 0 0 15px #35caff;
-  top: 0;
-  left: 50%;
+  background:
+    radial-gradient(circle at 35% 30%,
+      #d8fbff 0%,
+      #5bdcff 9%,
+      #087bce 28%,
+      #061b3c 66%,
+      #020817 100%);
+  box-shadow:
+    0 0 35px #24caff,
+    0 0 85px #087bff88,
+    inset 0 0 25px #b5f6ff88;
+  animation: breathe 4s ease-in-out infinite;
 }
 
-.message {
-  font-size: clamp(21px, 5vw, 34px);
-  letter-spacing: 3px;
-  color: #ffffff;
-  margin-bottom: 14px;
-  text-shadow: 0 0 15px #087cff;
+.core::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  border: 1px solid #c8f8ff99;
+  box-shadow: 0 0 20px #54ddff;
 }
 
-.subtitle {
-  color: #a9dfff;
-  line-height: 1.8;
-  font-size: 15px;
-  margin-bottom: 30px;
+.orbit {
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  border: 1px solid #80eaff88;
+  transform: rotateX(68deg) rotateZ(-20deg);
+  box-shadow: 0 0 18px #1eacff77;
+}
+
+.orbit.second {
+  inset: -9%;
+  transform: rotateX(68deg) rotateZ(65deg);
+  border-color: #248cff88;
+}
+
+.portal::after {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  border: 1px solid #b6f6ff99;
+  box-shadow: 0 0 30px #29bfff66;
 }
 
 .enter {
-  display: inline-block;
-  padding: 17px 38px;
-  border: 1px solid #58dfff;
-  border-radius: 5px;
-  background: linear-gradient(110deg, #0755a8, #078ed5);
-  color: white;
+  margin-top: 42px;
+  padding: 16px 42px;
+  border: 1px solid #76dcff;
+  border-radius: 40px;
+  color: #effcff;
+  background: linear-gradient(110deg, #07518e88, #087bdc88);
   text-decoration: none;
   font-size: 13px;
   font-weight: bold;
-  letter-spacing: 3px;
-  box-shadow: 0 0 20px rgba(0, 136, 255, .5);
+  letter-spacing: .22em;
+  box-shadow: 0 0 24px #159dff55;
   transition: .3s ease;
 }
 
 .enter:hover {
+  background: #087bdc;
+  box-shadow: 0 0 35px #38caffaa;
   transform: translateY(-3px);
-  box-shadow: 0 0 35px #168bff;
 }
 
-.enter:active {
-  transform: scale(.97);
-}
-
-.footer-line {
-  position: absolute;
-  bottom: 24px;
-  color: #548dbb;
+.footer {
+  margin-top: 26px;
+  color: #789bbd;
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: .2em;
 }
 
-@keyframes spin {
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes rotate {
   to { transform: rotate(360deg); }
 }
 
-@keyframes spinReverse {
+@keyframes rotate-reverse {
   to { transform: rotate(-360deg); }
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(.94); opacity: .8; }
-  50% { transform: scale(1.08); opacity: 1; }
+  0%, 100% { opacity: .45; transform: scale(.97); }
+  50% { opacity: 1; transform: scale(1.03); }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes breathe {
+  0%, 100% { transform: scale(.96); }
+  50% { transform: scale(1.05); }
 }
 
-@keyframes brandAppear {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+@media (max-width: 480px) {
+  .tagline {
+    font-size: 9px;
+    letter-spacing: .25em;
+    margin-bottom: 28px;
+  }
+
+  .portal-wrap {
+    width: min(78vw, 330px);
+  }
+
+  .enter {
+    margin-top: 34px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
 </head>
 
 <body>
+<main class="scene">
 
-<canvas id="universe"></canvas>
+  <div class="brand">TENLVIOM1 CLOUD</div>
+  <div class="tagline">ONE WORLD. ONE TECHNOLOGY.</div>
 
-<main class="welcome">
-
-  <div class="eyebrow">
-    GLOBAL TECHNOLOGY PLATFORM
-  </div>
-
-  <div class="brand">
-    TENLVIOM1 <span>CLOUD</span>
-  </div>
-
-  <div class="core">
-    <div class="ring ring-one">
-      <div class="orbit-dot"></div>
+  <div class="portal-wrap" aria-label="Floating blue holographic portal">
+    <div class="portal">
+      <div class="ring one"></div>
+      <div class="ring two"></div>
+      <div class="ring three"></div>
+      <div class="core"></div>
+      <div class="orbit"></div>
+      <div class="orbit second"></div>
     </div>
-    <div class="ring ring-two"></div>
-    <div class="ring ring-three"></div>
-    <div class="core-light"></div>
   </div>
 
-  <h1 class="message">
-    ONE WORLD. ONE TECHNOLOGY.
-  </h1>
+  <a class="enter" href="./index.html">ENTER PLATFORM</a>
 
-  <p class="subtitle">
-    Technology for Everyone.<br>
-    Building Together.
-  </p>
-
-  <a class="enter" href="./index.html">
-    ENTER PLATFORM →
-  </a>
-
-  <div class="footer-line">
-    AI · CLOUD · AUTOMATION · INNOVATION
-  </div>
+  <div class="footer">BUILDING THE FUTURE TOGETHER</div>
 
 </main>
-
-<script>
-const canvas = document.getElementById("universe");
-const ctx = canvas.getContext("2d");
-
-let stars = [];
-
-function resizeUniverse() {
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = window.innerWidth * ratio;
-  canvas.height = window.innerHeight * ratio;
-
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-  stars = Array.from({length: 90}, () => ({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    size: Math.random() * 1.8 + .4,
-    speed: Math.random() * .45 + .1
-  }));
-}
-
-function animateUniverse() {
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-  stars.forEach(star => {
-    star.y -= star.speed;
-
-    if (star.y < 0) {
-      star.y = window.innerHeight;
-      star.x = Math.random() * window.innerWidth;
-    }
-
-    ctx.beginPath();
-    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-
-    ctx.fillStyle = "#69cfff";
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = "#087cff";
-    ctx.fill();
-  });
-
-  requestAnimationFrame(animateUniverse);
-}
-
-resizeUniverse();
-window.addEventListener("resize", resizeUniverse);
-
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  animateUniverse();
-} else {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-}
-</script>
-
 </body>
 </html>
