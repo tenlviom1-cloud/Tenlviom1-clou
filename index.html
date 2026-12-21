@@ -295,6 +295,65 @@
     box-sizing: border-box;
   }
 } 
+    /* CRUZ TECNOLOGICA TENLVIOM1 CLOUD */
+
+.cross-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    ". top ."
+    "left . right"
+    ". bottom .";
+  gap: 20px;
+  max-width: 950px;
+  margin: 40px auto;
+  align-items: stretch;
+}
+
+.card-top {
+  grid-area: top;
+}
+
+.card-left {
+  grid-area: left;
+}
+
+.card-right {
+  grid-area: right;
+}
+
+.card-bottom {
+  grid-area: bottom;
+}
+
+.cross-layout .card {
+  width: 100%;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  border: 1px solid #168bff;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.cross-layout .card h3,
+.cross-layout .card p {
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .cross-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
   </style>
 </head>
 
