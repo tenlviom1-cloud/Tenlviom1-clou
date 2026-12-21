@@ -46,29 +46,33 @@
       z-index: 1;
     }
 
+    /* LANGUAGE SELECTOR */
+
+    .language-selector {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .language-selector button {
+      background: rgba(0, 100, 255, 0.18);
+      color: #8edfff;
+      border: 1px solid #168bff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .language-selector button:hover {
+      background: #087cff;
+      color: white;
+    }
+
     /* HEADER */
-.language-selector {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin: 12px 0;
-  flex-wrap: wrap;
-}
 
-.language-selector button {
-  background: rgba(0, 100, 255, 0.18);
-  color: #8edfff;
-  border: 1px solid #168bff;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.language-selector button:hover {
-  background: #087cff;
-  color: white;
-}
     header {
       padding: 24px 7%;
       display: flex;
@@ -258,11 +262,13 @@
 
   <header>
     <div class="logo">☁ TENLVIOM1 CLOUD</div>
-<div class="language-selector">
-  <button onclick="changeLanguage('en')">🇬🇧 EN</button>
-  <button onclick="changeLanguage('es')">🇪🇸 ES</button>
-  <button onclick="changeLanguage('zh')">🇨🇳 中文</button>
-</div>
+
+    <div class="language-selector">
+      <button onclick="changeLanguage('en')">🇬🇧 EN</button>
+      <button onclick="changeLanguage('es')">🇪🇸 ES</button>
+      <button onclick="changeLanguage('zh')">🇨🇳 中文</button>
+    </div>
+
     <nav>
       <a href="#home">Home</a>
       <a href="#services">Technology</a>
@@ -272,7 +278,10 @@
 
   <main>
 
+    <!-- HOME -->
+
     <section class="hero" id="home">
+
       <h1>Welcome to Tenlviom1 Cloud</h1>
 
       <p>
@@ -284,7 +293,10 @@
       <a href="#services" class="button">
         Explore Our Platform
       </a>
+
     </section>
+
+    <!-- TECHNOLOGY SERVICES -->
 
     <section class="services" id="services">
 
@@ -325,7 +337,10 @@
         </article>
 
       </div>
+
     </section>
+
+    <!-- ABOUT -->
 
     <section class="services" id="about">
 
@@ -345,14 +360,19 @@
 
   </main>
 
+  <!-- FOOTER -->
+
   <footer>
     © 2026 Tenlviom1 Cloud.
     <br>
     Technology for Everyone. Building Together.
   </footer>
 
+  <!-- MATRIX ANIMATION -->
+
   <script>
     const canvas = document.getElementById("matrix");
+
     const ctx = canvas.getContext("2d", {
       alpha: true
     });
@@ -370,14 +390,6 @@
     let canvasWidth = 0;
     let canvasHeight = 0;
     let pixelRatio = 1;
-
-    /*
-      The canvas uses screen height rather than
-      the changing mobile browser viewport height.
-
-      This avoids resizing the animation when
-      Chrome shows or hides its address bar.
-    */
 
     function getStableHeight() {
       return Math.max(
@@ -448,11 +460,6 @@
       columns = newColumns;
     }
 
-    /*
-      Draw continuously.
-      Scrolling does not restart the animation.
-    */
-
     function drawMatrix(timestamp) {
       if (timestamp - lastFrame >= frameInterval) {
         lastFrame = timestamp;
@@ -503,17 +510,7 @@
       requestAnimationFrame(drawMatrix);
     }
 
-    /*
-      Initialize once.
-    */
-
     resizeMatrix(true);
-
-    /*
-      Only react to meaningful width changes.
-      Height changes caused by mobile scrolling
-      are intentionally ignored.
-    */
 
     window.addEventListener("resize", () => {
       const width = document.documentElement.clientWidth;
@@ -523,19 +520,11 @@
       }
     });
 
-    /*
-      Recalculate when the phone rotates.
-    */
-
     window.addEventListener("orientationchange", () => {
       setTimeout(() => {
         resizeMatrix(true);
       }, 400);
     });
-
-    /*
-      Respect reduced-motion accessibility settings.
-    */
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -552,73 +541,211 @@
         40
       );
     }
+  </script>
+
+  <!-- LANGUAGE TRANSLATIONS -->
+
+  <script>
+    const translations = {
+
+      en: {
+        home: "Home",
+        technology: "Technology",
+        about: "About",
+        welcome: "Welcome to Tenlviom1 Cloud",
+        description: "Technology for Everyone.<br>Artificial Intelligence, Cloud Computing and Digital Innovation.",
+        explore: "Explore Our Platform",
+        ourTechnology: "Our Technology",
+
+        ai: "Artificial Intelligence",
+        aiText: "Discover intelligent technology and future AI solutions.",
+
+        storage: "Cloud Storage",
+        storageText: "A vision for secure and accessible digital storage.",
+
+        automation: "Automation",
+        automationText: "Smarter workflows for people and organizations.",
+
+        api: "Developer API",
+        apiText: "Building connections for an open technology ecosystem.",
+
+        aboutTitle: "Technology for Everyone",
+        aboutText: "Building an accessible digital future through innovation, education and international collaboration.<br><br>Technology for Everyone. Building Together.",
+
+        footer: "© 2026 Tenlviom1 Cloud.",
+        footerText: "Technology for Everyone. Building Together."
+      },
+
+      es: {
+        home: "Inicio",
+        technology: "Tecnología",
+        about: "Nosotros",
+        welcome: "Bienvenido a Tenlviom1 Cloud",
+        description: "Tecnología para todos.<br>Inteligencia artificial, computación en la nube e innovación digital.",
+        explore: "Explora nuestra plataforma",
+        ourTechnology: "Nuestra tecnología",
+
+        ai: "Inteligencia artificial",
+        aiText: "Descubre tecnología inteligente y futuras soluciones de IA.",
+
+        storage: "Almacenamiento en la nube",
+        storageText: "Una visión de almacenamiento digital seguro y accesible.",
+
+        automation: "Automatización",
+        automationText: "Flujos de trabajo más inteligentes para personas y organizaciones.",
+
+        api: "API para desarrolladores",
+        apiText: "Creando conexiones para un ecosistema tecnológico abierto.",
+
+        aboutTitle: "Tecnología para todos",
+        aboutText: "Construimos un futuro digital accesible mediante la innovación, la educación y la colaboración internacional.<br><br>Tecnología para todos. Construimos juntos.",
+
+        footer: "© 2026 Tenlviom1 Cloud.",
+        footerText: "Tecnología para todos. Construimos juntos."
+      },
+
+      zh: {
+        home: "首页",
+        technology: "科技",
+        about: "关于我们",
+        welcome: "欢迎来到 Tenlviom1 Cloud",
+        description: "科技属于每一个人。<br>人工智能、云计算与数字创新。",
+        explore: "探索我们的平台",
+        ourTechnology: "我们的科技",
+
+        ai: "人工智能",
+        aiText: "探索智能科技与未来人工智能解决方案。",
+
+        storage: "云存储",
+        storageText: "安全、便捷的数字存储愿景。",
+
+        automation: "自动化",
+        automationText: "为个人和组织提供更智能的工作流程。",
+
+        api: "开发者 API",
+        apiText: "为开放的技术生态系统建立连接。",
+
+        aboutTitle: "科技属于每一个人",
+        aboutText: "通过创新、教育和国际合作，共建人人可享的数字未来。<br><br>科技属于每一个人。携手共建。",
+
+        footer: "© 2026 Tenlviom1 Cloud.",
+        footerText: "科技属于每一个人。携手共建。"
+      }
+
+    };
+
+    function changeLanguage(language) {
+
+      const t = translations[language];
+
+      if (!t) return;
+
+      document.documentElement.lang =
+        language === "zh" ? "zh-CN" : language;
+
+      // Navigation menu
+
+      const homeLink =
+        document.querySelector('nav a[href="#home"]');
+
+      const technologyLink =
+        document.querySelector('nav a[href="#services"]');
+
+      const aboutLink =
+        document.querySelector('nav a[href="#about"]');
+
+      if (homeLink) homeLink.textContent = t.home;
+      if (technologyLink) technologyLink.textContent = t.technology;
+      if (aboutLink) aboutLink.textContent = t.about;
+
+      // Main introduction
+
+      const heroTitle =
+        document.querySelector(".hero h1");
+
+      const heroDescription =
+        document.querySelector(".hero p");
+
+      const heroButton =
+        document.querySelector(".hero .button");
+
+      if (heroTitle) heroTitle.textContent = t.welcome;
+      if (heroDescription) heroDescription.innerHTML = t.description;
+      if (heroButton) heroButton.textContent = t.explore;
+
+      // Technology section
+
+      const technologyTitle =
+        document.querySelector("#services .section-title");
+
+      if (technologyTitle) {
+        technologyTitle.textContent = t.ourTechnology;
+      }
+
+      // Four technology cards
+
+      const cards =
+        document.querySelectorAll("#services .card");
+
+      const cardTranslations = [
+        [t.ai, t.aiText],
+        [t.storage, t.storageText],
+        [t.automation, t.automationText],
+        [t.api, t.apiText]
+      ];
+
+      cards.forEach((card, index) => {
+
+        const cardText = cardTranslations[index];
+
+        if (!cardText) return;
+
+        const heading = card.querySelector("h3");
+        const paragraph = card.querySelector("p");
+
+        if (heading) {
+          heading.textContent = cardText[0];
+        }
+
+        if (paragraph) {
+          paragraph.textContent = cardText[1];
+        }
+
+      });
+
+      // About section
+
+      const aboutTitle =
+        document.querySelector("#about .section-title");
+
+      const aboutParagraph =
+        document.querySelector("#about .about-text");
+
+      if (aboutTitle) {
+        aboutTitle.textContent = t.aboutTitle;
+      }
+
+      if (aboutParagraph) {
+        aboutParagraph.innerHTML = t.aboutText;
+      }
+
+      // Footer
+
+      const footer =
+        document.querySelector("footer");
+
+      if (footer) {
+        footer.innerHTML =
+          t.footer + "<br>" + t.footerText;
+      }
+
+    }
+
+    // English is the default language
+
+    changeLanguage("en");
 
   </script>
-<script>
-const translations = {
-  en: {
-    home: "Home",
-    technology: "Technology",
-    about: "About",
-    welcome: "Welcome to Tenlviom1 Cloud",
-    description: "Technology for Everyone. Artificial Intelligence, Cloud Computing and Digital Innovation.",
-    explore: "Explore Our Platform",
-    ourTechnology: "Our Technology",
-    ai: "Artificial Intelligence",
-    aiText: "Discover intelligent technology and future AI solutions.",
-    storage: "Cloud Storage",
-    storageText: "A vision for secure and accessible digital storage."
-  },
-  es: {
-    home: "Inicio",
-    technology: "Tecnología",
-    about: "Nosotros",
-    welcome: "Bienvenido a Tenlviom1 Cloud",
-    description: "Tecnología para todos. Inteligencia artificial, computación en la nube e innovación digital.",
-    explore: "Explora nuestra plataforma",
-    ourTechnology: "Nuestra tecnología",
-    ai: "Inteligencia artificial",
-    aiText: "Descubre tecnología inteligente y futuras soluciones de IA.",
-    storage: "Almacenamiento en la nube",
-    storageText: "Una visión de almacenamiento digital seguro y accesible."
-  },
-  zh: {
-    home: "首页",
-    technology: "科技",
-    about: "关于我们",
-    welcome: "欢迎来到 Tenlviom1 Cloud",
-    description: "人人享有科技。人工智能、云计算与数字创新。",
-    explore: "探索我们的平台",
-    ourTechnology: "我们的科技",
-    ai: "人工智能",
-    aiText: "探索智能科技与未来人工智能解决方案。",
-    storage: "云存储",
-    storageText: "安全、便捷的数字存储愿景。"
-  }
-};
 
-function changeLanguage(language) {
-  const t = translations[language];
-
-  document.documentElement.lang =
-    language === "zh" ? "zh-CN" : language;
-
-  document.querySelector('nav a[href="#home"]').textContent = t.home;
-  document.querySelector('nav a[href="#services"]').textContent = t.technology;
-  document.querySelector('nav a[href="#about"]').textContent = t.about;
-  document.querySelector(".hero h1").textContent = t.welcome;
-  document.querySelector(".hero p").textContent = t.description;
-  document.querySelector(".hero .button").textContent = t.explore;
-  document.querySelector(".section-title").textContent = t.ourTechnology;
-
-  const cards = document.querySelectorAll(".card");
-  cards[0].querySelector("h3").textContent = t.ai;
-  cards[0].querySelector("p").textContent = t.aiText;
-  cards[1].querySelector("h3").textContent = t.storage;
-  cards[1].querySelector("p").textContent = t.storageText;
-}
-
-changeLanguage("en");
-</script>
 </body>
 </html>
