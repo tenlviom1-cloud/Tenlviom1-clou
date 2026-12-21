@@ -2,287 +2,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#020817">
-  <title>Tenlviom1 Cloud | Technology for Everyone</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020817">
+<title>Tenlviom1 Cloud | Technology for Everyone</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #020817;
-      color: #e8f7ff;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    #matrix {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      opacity: 0.65;
-      pointer-events: none;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #020817;
+  color: #e8f7ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-    header, main, footer {
-      position: relative;
-      z-index: 1;
-    }
+#matrix {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.65;
+  pointer-events: none;
+}
 
-    header {
-      padding: 24px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      border-bottom: 1px solid #0879b8;
-      background: rgba(2, 8, 23, 0.8);
-    }
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
 
-    .logo {
-      color: #42d9ff;
-      font-size: 23px;
-      font-weight: bold;
-      text-shadow: 0 0 15px #008cff;
-    }
+header {
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #0879b8;
+  background: rgba(2, 8, 23, 0.85);
+}
 
-    nav a {
-      color: #b7eaff;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 14px;
-    }
+.logo {
+  color: #42d9ff;
+  font-size: 23px;
+  font-weight: bold;
+  text-shadow: 0 0 15px #008cff;
+}
 
-    nav a:hover {
-      color: #42d9ff;
-    }
+nav a {
+  color: #b7eaff;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
 
-    .hero {
-      text-align: center;
-      padding: 110px 20px 85px;
-    }
+nav a:hover {
+  color: #42d9ff;
+}
 
-    .hero h1 {
-      font-size: clamp(35px, 7vw, 65px);
-      color: #58dfff;
-      text-shadow: 0 0 12px #008cff,
-                   0 0 35px #0066ff;
-      margin-bottom: 22px;
-    }
+.hero {
+  text-align: center;
+  padding: 110px 20px 85px;
+}
 
-    .hero p {
-      font-size: 18px;
-      color: #c1eaff;
-      margin-bottom: 32px;
-      line-height: 1.7;
-    }
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  color: #58dfff;
+  text-shadow: 0 0 12px #008cff, 0 0 35px #0066ff;
+  margin-bottom: 22px;
+}
 
-    .button {
-      display: inline-block;
-      padding: 15px 28px;
-      background: #0879d1;
-      color: white;
-      text-decoration: none;
-      border: 1px solid #57dfff;
-      border-radius: 6px;
-      box-shadow: 0 0 20px #007bff;
-      font-weight: bold;
-    }
+.hero p {
+  font-size: 18px;
+  color: #c1eaff;
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
 
-    .button:hover {
-      background: #109be9;
-      box-shadow: 0 0 30px #00aaff;
-    }
+.button {
+  display: inline-block;
+  padding: 15px 28px;
+  background: #0879d1;
+  color: white;
+  text-decoration: none;
+  border: 1px solid #57dfff;
+  border-radius: 6px;
+  box-shadow: 0 0 20px #007bff;
+  font-weight: bold;
+}
 
-    .section-title {
-      text-align: center;
-      color: #55dfff;
-      font-size: 30px;
-      margin-bottom: 35px;
-      text-shadow: 0 0 12px #007bff;
-    }
+.button:hover {
+  background: #109be9;
+  box-shadow: 0 0 30px #00aaff;
+}
 
-    .services {
-      padding: 45px 7% 90px;
-    }
+.section-title {
+  text-align: center;
+  color: #55dfff;
+  font-size: 30px;
+  margin-bottom: 35px;
+  text-shadow: 0 0 12px #007bff;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
+.services {
+  padding: 45px 7% 90px;
+}
 
-    .card {
-      background: rgba(3, 22, 48, 0.88);
-      border: 1px solid #087fbd;
-      border-radius: 12px;
-      padding: 30px 22px;
-      text-align: center;
-      box-shadow: 0 0 16px rgba(0, 136, 255, 0.15);
-      transition: 0.3s;
-    }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
 
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: #55dfff;
-      box-shadow: 0 0 25px rgba(0, 153, 255, 0.4);
-    }
+.card {
+  background: rgba(3, 22, 48, 0.9);
+  border: 1px solid #087fbd;
+  border-radius: 12px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 0 16px rgba(0, 136, 255, 0.15);
+  transition: 0.3s;
+}
 
-    .card h3 {
-      color: #56dcff;
-      margin-bottom: 15px;
-      font-size: 21px;
-    }
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #55dfff;
+  box-shadow: 0 0 25px rgba(0, 153, 255, 0.4);
+}
 
-    .card p {
-      color: #c4dced;
-      line-height: 1.6;
-    }
+.card h3 {
+  color: #56dcff;
+  margin-bottom: 15px;
+  font-size: 21px;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px 15px;
-      color: #85bddd;
-      border-top: 1px solid #0879b8;
-      background: rgba(2, 8, 23, 0.9);
-    }
+.card p {
+  color: #c4dced;
+  line-height: 1.6;
+}
 
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-      }
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #85bddd;
+  border-top: 1px solid #0879b8;
+  background: rgba(2, 8, 23, 0.9);
+}
 
-      nav {
-        text-align: center;
-      }
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+  }
 
-      nav a {
-        margin: 0 7px;
-      }
+  nav {
+    text-align: center;
+  }
 
-      .hero {
-        padding-top: 75px;
-      }
-    }
+  nav a {
+    margin: 0 7px;
+  }
 
-    @media (prefers-reduced-motion: reduce) {
-      .card {
-        transition: none;
-      }
-    }
-  </style>
+  .hero {
+    padding-top: 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <canvas id="matrix" aria-hidden="true"></canvas>
+<canvas id="matrix" aria-hidden="true"></canvas>
 
-  <header>
-    <div class="logo">☁ TENLV IOM1 CLOUD</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Technology</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">☁ TENLVIOM1 CLOUD</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Technology</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
 
-  <main>
-    <section class="hero" id="home">
-      <h1>Welcome to Tenlviom1 Cloud</h1>
-      <p>
-        Technology for Everyone.<br>
-        Artificial Intelligence, Cloud Computing
-        and Digital Innovation.
-      </p>
-      <a href="#services" class="button">Explore Our Platform</a>
-    </section>
+<main>
 
-    <section class="services" id="services">
-      <h2 class="section-title">Our Technology</h2>
+<section class="hero" id="home">
+  <h1>Welcome to Tenlviom1 Cloud</h1>
+  <p>
+    Technology for Everyone.<br>
+    Artificial Intelligence, Cloud Computing
+    and Digital Innovation.
+  </p>
+  <a href="#services" class="button">Explore Our Platform</a>
+</section>
 
-      <div class="cards">
-        <article class="card">
-          <h3>Artificial Intelligence</h3>
-          <p>Discover intelligent technology and future AI solutions.</p>
-        </article>
+<section class="services" id="services">
+  <h2 class="section-title">Our Technology</h2>
 
-        <article class="card">
-          <h3>Cloud Storage</h3>
-          <p>A vision for secure and accessible digital storage.</p>
-        </article>
+  <div class="cards">
+    <article class="card">
+      <h3>Artificial Intelligence</h3>
+      <p>Discover intelligent technology and future AI solutions.</p>
+    </article>
 
-        <article class="card">
-          <h3>Automation</h3>
-          <p>Smarter workflows for people and organizations.</p>
-        </article>
+    <article class="card">
+      <h3>Cloud Storage</h3>
+      <p>A vision for secure and accessible digital storage.</p>
+    </article>
 
-        <article class="card">
-          <h3>Developer API</h3>
-          <p>Building connections for an open technology ecosystem.</p>
-        </article>
-      </div>
-    </section>
+    <article class="card">
+      <h3>Automation</h3>
+      <p>Smarter workflows for people and organizations.</p>
+    </article>
 
-    <section class="services" id="about">
-      <h2 class="section-title">Technology for Everyone</h2>
-      <p style="text-align:center; line-height:1.8; color:#c4dced;">
-        Building an accessible digital future through innovation,
-        education and international collaboration.
-      </p>
-    </section>
-  </main>
+    <article class="card">
+      <h3>Developer API</h3>
+      <p>Building connections for an open technology ecosystem.</p>
+    </article>
+  </div>
+</section>
 
-  <footer>
-    © 2026 Tenlviom1 Cloud.
-    Technology for Everyone. Building Together.
-  </footer>
+<section class="services" id="about">
+  <h2 class="section-title">Technology for Everyone</h2>
+  <p style="text-align:center; line-height:1.8; color:#c4dced;">
+    Building an accessible digital future through innovation,
+    education and international collaboration.
+  </p>
+</section>
 
-  <script>
-    const canvas = document.getElementById("matrix");
-    const ctx = canvas.getContext("2d");
+</main>
 
-    const characters =
-      "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコ";
+<footer>
+  © 2026 Tenlviom1 Cloud.
+  Technology for Everyone. Building Together.
+</footer>
 
-    const fontSize = 15;
-    let columns = 0;
-    let drops = [];
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
 
-    
-let lastWidth = 0;
+const characters =
+  "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコ";
+
+const fontSize = 15;
+
+let columns = 0;
+let drops = [];
+let animationId = null;
+let lastFrame = 0;
+
+const frameInterval = 45;
 
 function resizeCanvas() {
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  const newWidth = window.innerWidth;
-  const newHeight = window.innerHeight;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
 
-  if (newWidth === lastWidth && canvas.height > 0) {
-    return;
-  }
-
-  lastWidth = newWidth;
-
-  canvas.width = newWidth * ratio;
-  canvas.height = newHeight * ratio;
-
-  canvas.style.width = newWidth + "px";
-  canvas.style.height = newHeight + "px";
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
 
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const oldDrops = drops;
-  columns = Math.ceil(newWidth / fontSize);
+  const newColumns = Math.ceil(width / fontSize);
 
-  drops = Array.from({ length: columns }, (_, i) =>
-    oldDrops[i] !== undefined ? oldDrops[i] : Math.random() * -100
-  );
+  if (newColumns !== columns) {
+    const oldDrops = drops;
+
+    drops = Array.from({ length: newColumns }, (_, i) =>
+      oldDrops[i] !== undefined
+        ? oldDrops[i]
+        : Math.random() * -100
+    );
+
+    columns = newColumns;
+  }
 }
+
+function drawMatrix(timestamp) {
+  if (timestamp - lastFrame >= frameInterval) {
+    lastFrame = timestamp;
+
+    ctx.fillStyle = "rgba(2, 8, 23, 0.09)";
+    ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const character =
+        characters[Math.floor(Math.random() * characters.length)];
+
+      ctx.fillStyle = Math.random() > 0.94
+        ? "#ffffff"
+        : "#19aaff";
+
+      ctx.fillText(character, i * fontSize, drops[i] * fontSize);
+
+      if (
+        drops[i] * fontSize > window.innerHeight &&
+        Math.random() > 0.975
+      ) {
+        drops[i] = 0;
+      }
+
+      drops[i] += 0.65;
+    }
+  }
+
+  animationId = requestAnimationFrame(drawMatrix);
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  animationId = requestAnimationFrame(drawMatrix);
+} else {
+  ctx.fillStyle = "#19aaff";
+  ctx.font = "15px monospace";
+  ctx.fillText("TENLVIOM1 CLOUD", 20, 40);
+}
+</script>
+
+</body>
+</html>
