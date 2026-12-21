@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020817">
+
+  <title>Tenlviom1 Cloud | Technology for Everyone</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #020817;
+      color: #e8f7ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* FIXED MATRIX BACKGROUND */
+
+    #matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.62;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* LANGUAGE SELECTOR */
+
+    .language-selector {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .language-selector button {
+      background: rgba(0, 100, 255, 0.18);
+      color: #8edfff;
+      border: 1px solid #168bff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .language-selector button:hover {
+      background: #087cff;
+      color: white;
+    }
+
+    /* HEADER */
+
+    header {
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #0879b8;
+      background: rgba(2, 8, 23, 0.86);
+    }
+
+    .logo {
+      color: #42d9ff;
+      font-size: 23px;
+      font-weight: bold;
+      text-shadow: 0 0 15px #008cff;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px #168bff, 0 0 18px #087cff;
+transition: text-shadow 0.3s ease;
+    }
+
+    nav a {
+      color: #b7eaff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #42d9ff;
+    }
+
+    /* HERO */
+
+    .hero {
+      text-align: center;
+      padding: 115px 20px 95px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      color: #58dfff;
+      text-shadow:
+        0 0 12px #008cff,
+        0 0 35px #0066ff;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #c1eaff;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 28px;
+      background: #0879d1;
+      color: white;
+      text-decoration: none;
+      border: 1px solid #57dfff;
+      border-radius: 6px;
+      box-shadow: 0 0 20px #007bff;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 12px rgba(22, 139, 255, 0.45);
+transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      background: #109be9;
+      box-shadow: 0 0 30px #00aaff;
+    }
+    .button:active {
+  transform: scale(1.05);
+  box-shadow: 0 0 22px rgba(22, 139, 255, 0.75);
+}
+
+    /* TECHNOLOGY */
+
+    .services {
+      padding: 50px 7% 90px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #55dfff;
+      font-size: 30px;
+      margin-bottom: 38px;
+      text-shadow: 0 0 12px #007bff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(3, 22, 48, 0.91);
+      border: 1px solid #087fbd;
+      border-radius: 12px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 0 16px rgba(0, 136, 255, 0.18);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: #55dfff;
+      box-shadow: 0 0 25px rgba(0, 153, 255, 0.4);
+    }
+
+    .card h3 {
+      color: #56dcff;
+      margin-bottom: 15px;
+      font-size: 21px;
+    }
+
+    .card p {
+      color: #c4dced;
+      line-height: 1.7;
+    }
+
+    /* ABOUT */
+
+    .about-text {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+      color: #c4dced;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #85bddd;
+      border-top: 1px solid #0879b8;
+      background: rgba(2, 8, 23, 0.94);
+      line-height: 1.8;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        text-align: center;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+
+      .hero {
+        padding-top: 80px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .services {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card, .button, nav a {
+        transition: none;
+      }
+    }
+   /* Adaptacion para telefonos y tablets */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 50px 18px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+} 
+    /* DISENO SIMETRICO TENLVIOM1 CLOUD */
+
+.cross-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "top top"
+    "left right"
+    "bottom bottom";
+  gap: 16px;
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.cross-layout .card {
+  width: 100%;
+  height: 170px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 18px;
+  border: 1px solid #168bff;
+  box-shadow: 0 0 12px rgba(22, 139, 255, 0.35);
+  border-radius: 16px;
+}
+    .cross-layout .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cross-layout .card:active {
+  transform: scale(1.03);
+  box-shadow: 0 0 22px rgba(22, 139, 255, 0.65);
+}
+
+.card-top {
+  grid-area: top;
+  justify-self: center;
+  width: calc(50% - 8px) !important;
+}
+
+.card-left {
+  grid-area: left;
+}
+
+.card-right {
+  grid-area: right;
+}
+
+.card-bottom {
+  grid-area: bottom;
+  justify-self: center;
+  width: calc(50% - 8px) !important;
+}
+
+.cross-layout .card h3,
+.cross-layout .card p {
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .cross-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cross-layout .card {
+    width: 100% !important;
+    height: 170px;
+  }
+}
+    .service-icon {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 12px;
+  text-align: center;
+}
+   /* Animacion de entrada de las tarjetas */
+.cross-layout .card {
+  animation: cardEntrance 0.8s ease both;
+}
+
+.cross-layout .card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.cross-layout .card:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.cross-layout .card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.cross-layout .card:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 
+    /* Pulsacion luminosa del logotipo */
+.logo {
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px #168bff, 0 0 18px #087cff;
+  }
+  50% {
+    text-shadow: 0 0 14px #168bff, 0 0 28px #087cff;
+  }
+}
+  html {
+  scroll-behavior: smooth;
+}  
+  </style>
+</head>
+
+<body>
+
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="logo">☁ TENLVIOM1 CLOUD</div>
+
+    <div class="language-selector">
+      <button onclick="changeLanguage('en')">🇬🇧 EN</button>
+      <button onclick="changeLanguage('es')">🇪🇸 ES</button>
+      <button onclick="changeLanguage('zh')">🇨🇳 中文</button>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Technology</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+      <h1>Welcome to Tenlviom1 Cloud</h1>
+
+      <p>
+        Technology for Everyone.<br>
+        Artificial Intelligence, Cloud Computing
+        and Digital Innovation.
+      </p>
+
+      <a href="#services" class="button">
+        Explore Our Platform
+      </a>
+
+    </section>
+
+    <!-- TECHNOLOGY SERVICES -->
+
+    <section class="services" id="services">
+
+      <h2 class="section-title">Our Technology</h2>
+
+      <div class="cards cross-layout">
+
+  <article class="card card-top">
+    <div class="service-icon">🤖</div>
+    <h3>Artificial Intelligence</h3>
+    <p>Discover intelligent technology and future AI solutions.</p>
+  </article>
+
+  <article class="card card-left">
+    <div class="service-icon">☁️</div>
+    <h3>Cloud Storage</h3>
+    <p>A vision for secure and accessible digital storage.</p>
+  </article>
+
+  <article class="card card-right">
+    <div class="service-icon">⚙️</div>
+    <h3>Automation</h3>
+    <p>Smarter workflows for people and organizations.</p>
+  </article>
+
+  <article class="card card-bottom">
+    <div class="service-icon">💻</div>
+    <h3>Developer API</h3>
+    <p>Building connections for an open technology ecosystem.</p>
+  </article>
+
+</div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="services" id="about">
+
+      <h2 class="section-title">
+        Technology for Everyone
+      </h2>
+
+      <p class="about-text">
+        Building an accessible digital future
+        through innovation, education and
+        international collaboration.
+        <br><br>
+        Technology for Everyone. Building Together.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Tenlviom1 Cloud.
+    <br>
+    Technology for Everyone. Building Together.
+  </footer>
+
+  <!-- MATRIX ANIMATION -->
+
+  <script>
+    const canvas = document.getElementById("matrix");
+
+    const ctx = canvas.getContext("2d", {
+      alpha: true
+    });
+
+    const characters =
+      "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコ";
+
+    const fontSize = 15;
+    const frameInterval = 45;
+
+    let columns = 0;
+    let drops = [];
+    let lastFrame = 0;
+
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+    let pixelRatio = 1;
+
+    function getStableHeight() {
+      return Math.max(
+        window.screen.height || 0,
+        window.innerHeight || 0
+      );
+    }
+
+    function resizeMatrix(force = false) {
+      const newWidth =
+        document.documentElement.clientWidth;
+
+      const newHeight = getStableHeight();
+
+      const newRatio = Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
+
+      const widthChanged =
+        Math.abs(newWidth - canvasWidth) > 2;
+
+      const ratioChanged =
+        newRatio !== pixelRatio;
+
+      if (!force && !widthChanged && !ratioChanged) {
+        return;
+      }
+
+      const oldDrops = drops;
+
+      canvasWidth = newWidth;
+      canvasHeight = newHeight;
+      pixelRatio = newRatio;
+
+      canvas.width = Math.round(
+        canvasWidth * pixelRatio
+      );
+
+      canvas.height = Math.round(
+        canvasHeight * pixelRatio
+      );
+
+      ctx.setTransform(
+        pixelRatio,
+        0,
+        0,
+        pixelRatio,
+        0,
+        0
+      );
+
+      ctx.font = fontSize + "px monospace";
+
+      const newColumns = Math.ceil(
+        canvasWidth / fontSize
+      );
+
+      drops = Array.from(
+        { length: newColumns },
+        (_, index) => {
+          return oldDrops[index] !== undefined
+            ? oldDrops[index]
+            : Math.random() * -100;
+        }
+      );
+
+      columns = newColumns;
+    }
+
+    function drawMatrix(timestamp) {
+      if (timestamp - lastFrame >= frameInterval) {
+        lastFrame = timestamp;
+
+        ctx.fillStyle = "rgba(2, 8, 23, 0.10)";
+
+        ctx.fillRect(
+          0,
+          0,
+          canvasWidth,
+          canvasHeight
+        );
+
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < columns; i++) {
+
+          const character =
+            characters[
+              Math.floor(
+                Math.random() * characters.length
+              )
+            ];
+
+          const x = i * fontSize;
+          const y = drops[i] * fontSize;
+
+          ctx.fillStyle =
+            Math.random() > 0.96
+              ? "#ffffff"
+              : Math.random() > 0.5
+                ? "#19aaff"
+                : "#0879d1";
+
+          ctx.fillText(character, x, y);
+
+          if (
+            y > canvasHeight &&
+            Math.random() > 0.975
+          ) {
+            drops[i] = 0;
+          }
+
+          drops[i] += 0.65;
+        }
+      }
+
+      requestAnimationFrame(drawMatrix);
+    }
+
+    resizeMatrix(true);
+
+    window.addEventListener("resize", () => {
+      const width = document.documentElement.clientWidth;
+
+      if (Math.abs(width - canvasWidth) > 30) {
+        resizeMatrix();
+      }
+    });
+
+    window.addEventListener("orientationchange", () => {
+      setTimeout(() => {
+        resizeMatrix(true);
+      }, 400);
+    });
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (!reducedMotion.matches) {
+      requestAnimationFrame(drawMatrix);
+    } else {
+      ctx.fillStyle = "#19aaff";
+      ctx.font = "18px monospace";
+      ctx.fillText(
+        "TENLVIOM1 CLOUD",
+        20,
+        40
+      );
+    }
+  </script>
+
+  <!-- LANGUAGE TRANSLATIONS -->
+
+  <script>
+    const translations = {
+
+      en: {
+        home: "Home",
+        technology: "Technology",
+        about: "About",
+        welcome: "Welcome to Tenlviom1 Cloud",
+        description: "Technology for Everyone.<br>Artificial Intelligence, Cloud Computing and Digital Innovation.",
+        explore: "Explore Our Platform",
+        ourTechnology: "Our Technology",
+
+        ai: "Artificial Intelligence",
+        aiText: "Discover intelligent technology and future AI solutions.",
+
+        storage: "Cloud Storage",
+        storageText: "A vision for secure and accessible digital storage.",
+
+        automation: "Automation",
+        automationText: "Smarter workflows for people and organizations.",
+
+        api: "Developer API",
+        apiText: "Building connections for an open technology ecosystem.",
+
+        aboutTitle: "Technology for Everyone",
+        aboutText: "Building an accessible digital future through innovation, education and international collaboration.<br><br>Technology for Everyone. Building Together.",
+
+        footer: "© 2026 Tenlviom1 Cloud.",
+        footerText: "Technology for Everyone. Building Together."
+      },
+
+      es: {
+        home: "Inicio",
+        technology: "Tecnología",
+        about: "Nosotros",
+        welcome: "Bienvenido a Tenlviom1 Cloud",
+        description: "Tecnología para todos.<br>Inteligencia artificial, computación en la nube e innovación digital.",
+        explore: "Explora nuestra plataforma",
+        ourTechnology: "Nuestra tecnología",
+
+        ai: "Inteligencia artificial",
+        aiText: "Descubre tecnología inteligente y futuras soluciones de IA.",
+
+        storage: "Almacenamiento en la nube",
+        storageText: "Una visión de almacenamiento digital seguro y accesible.",
+
+        automation: "Automatización",
+        automationText: "Flujos de trabajo más inteligentes para personas y organizaciones.",
+
+        api: "API para desarrolladores",
+        apiText: "Creando conexiones para un ecosistema tecnológico abierto.",
+
+        aboutTitle: "Tecnología para todos",
+        aboutText: "Construimos un futuro digital accesible mediante la innovación, la educación y la colaboración internacional.<br><br>Tecnología para todos. Construimos juntos.",
+
+        footer: "© 2026 Tenlviom1 Cloud.",
+        footerText: "Tecnología para todos. Construimos juntos."
+      },
+
+      zh: {
+        home: "首页",
+        technology: "科技",
+        about: "关于我们",
+        welcome: "欢迎来到 Tenlviom1 Cloud",
+        description: "科技属于每一个人。<br>人工智能、云计算与数字创新。",
+        explore: "探索我们的平台",
+        ourTechnology: "我们的科技",
+
+        ai: "人工智能",
+        aiText: "探索智能科技与未来人工智能解决方案。",
+
+        storage: "云存储",
+        storageText: "安全、便捷的数字存储愿景。",
+
+        automation: "自动化",
+        automationText: "为个人和组织提供更智能的工作流程。",
+
+        api: "开发者 API",
+        apiText: "为开放的技术生态系统建立连接。",
+
+        aboutTitle: "科技属于每一个人",
+        aboutText: "通过创新、教育和国际合作，共建人人可享的数字未来。<br><br>科技属于每一个人。携手共建。",
+
+        footer: "© 2026 Tenlviom1 Cloud.",
+        footerText: "科技属于每一个人。携手共建。"
+      }
+
+    };
+
+    function changeLanguage(language) {
+
+      const t = translations[language];
+
+      if (!t) return;
+
+      document.documentElement.lang =
+        language === "zh" ? "zh-CN" : language;
+
+      // Navigation menu
+
+      const homeLink =
+        document.querySelector('nav a[href="#home"]');
+
+      const technologyLink =
+        document.querySelector('nav a[href="#services"]');
+
+      const aboutLink =
+        document.querySelector('nav a[href="#about"]');
+
+      if (homeLink) homeLink.textContent = t.home;
+      if (technologyLink) technologyLink.textContent = t.technology;
+      if (aboutLink) aboutLink.textContent = t.about;
+
+      // Main introduction
+
+      const heroTitle =
+        document.querySelector(".hero h1");
+
+      const heroDescription =
+        document.querySelector(".hero p");
+
+      const heroButton =
+        document.querySelector(".hero .button");
+
+      if (heroTitle) heroTitle.textContent = t.welcome;
+      if (heroDescription) heroDescription.innerHTML = t.description;
+      if (heroButton) heroButton.textContent = t.explore;
+
+      // Technology section
+
+      const technologyTitle =
+        document.querySelector("#services .section-title");
+
+      if (technologyTitle) {
+        technologyTitle.textContent = t.ourTechnology;
+      }
+
+      // Four technology cards
+
+      const cards =
+        document.querySelectorAll("#services .card");
+
+      const cardTranslations = [
+        [t.ai, t.aiText],
+        [t.storage, t.storageText],
+        [t.automation, t.automationText],
+        [t.api, t.apiText]
+      ];
+
+      cards.forEach((card, index) => {
+
+        const cardText = cardTranslations[index];
+
+        if (!cardText) return;
+
+        const heading = card.querySelector("h3");
+        const paragraph = card.querySelector("p");
+
+        if (heading) {
+          heading.textContent = cardText[0];
+        }
+
+        if (paragraph) {
+          paragraph.textContent = cardText[1];
+        }
+
+      });
+
+      // About section
+
+      const aboutTitle =
+        document.querySelector("#about .section-title");
+
+      const aboutParagraph =
+        document.querySelector("#about .about-text");
+
+      if (aboutTitle) {
+        aboutTitle.textContent = t.aboutTitle;
+      }
+
+      if (aboutParagraph) {
+        aboutParagraph.innerHTML = t.aboutText;
+      }
+
+      // Footer
+
+      const footer =
+        document.querySelector("footer");
+
+      if (footer) {
+        footer.innerHTML =
+          t.footer + "<br>" + t.footerText;
+      }
+
+    }
+
+    // English is the default language
+
+    changeLanguage("en");
+
+  </script>
+
+</body>
+</html>
