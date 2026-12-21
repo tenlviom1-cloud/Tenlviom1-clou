@@ -2,727 +2,759 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#030817">
-  <meta name="description" content="Welcome to Tenlviom1 Cloud — Technology for Everyone.">
-  <title>Tenlviom1 Cloud — Welcome</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020611">
+<title>TENLVIOM1 CLOUD — Enter the Future</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    html {
-      min-height: 100%;
-      background: #030817;
-    }
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: #020611;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      color: #f4faff;
-      background: #030817;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
 
-    .space {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 50% 43%,
-          rgba(0, 100, 190, .20), transparent 48%),
-        radial-gradient(ellipse at 12% 85%,
-          rgba(0, 70, 145, .12), transparent 42%),
-        linear-gradient(180deg, #020611 0%, #07172d 55%, #020713 100%);
-    }
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(0, 100, 210, .20), transparent 43%),
+    radial-gradient(ellipse at 15% 80%,
+      rgba(0, 65, 145, .13), transparent 45%),
+    linear-gradient(180deg, #01040d, #07182e 55%, #01040b);
+}
 
-    .space::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        ellipse at center,
-        transparent 35%,
-        rgba(0, 0, 0, .48) 100%
-      );
-    }
+.space::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .35;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #d8f4ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 80% 22%, #a9ddff 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 74%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 24% 62%, #9bdcff 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 55%, #fff 50%, transparent 100%);
+  background-size: 360px 310px;
+}
 
-    #starfield {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
 
-    .welcome {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 32px 18px 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 28px 16px 24px;
+}
 
-    .brand {
-      font-size: clamp(20px, 3.2vw, 29px);
-      line-height: 1.25;
-      font-weight: 700;
-      letter-spacing: .22em;
-      text-indent: .22em;
-      color: #fff;
-      text-shadow:
-        0 0 12px rgba(70, 190, 255, .65),
-        0 0 32px rgba(0, 115, 255, .30);
-    }
+.brand {
+  font-size: clamp(20px, 3.3vw, 29px);
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  text-shadow:
+    0 0 12px rgba(70, 190, 255, .8),
+    0 0 35px rgba(0, 115, 255, .42);
+}
 
-    .brand-rule {
-      width: 76px;
-      height: 2px;
-      margin: 13px 0 15px;
-      background: linear-gradient(
-        90deg, transparent, #56d8ff, #fff, #56d8ff, transparent
-      );
-      box-shadow: 0 0 13px rgba(50, 180, 255, .8);
-    }
+.brand-line {
+  width: 85px;
+  height: 2px;
+  margin: 13px 0 14px;
+  background: linear-gradient(
+    90deg, transparent, #40cfff, white, #40cfff, transparent
+  );
+  box-shadow: 0 0 18px #168cff;
+}
 
-    .eyebrow {
-      color: #a9dfff;
-      font-size: 11px;
-      letter-spacing: .28em;
-      text-indent: .28em;
-      font-weight: 600;
-    }
+.eyebrow {
+  color: #a9dcff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-indent: .32em;
+}
 
-    .planet-stage {
-      position: relative;
-      width: min(88vw, 510px);
-      aspect-ratio: 1;
-      margin: 8px auto 0;
-      flex: 0 0 auto;
-    }
+.earth-stage {
+  width: min(94vw, 590px);
+  aspect-ratio: 1;
+  position: relative;
+  margin: 0 auto;
+  flex: 0 0 auto;
+}
 
-    #earth-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      z-index: 2;
-      outline: none;
-    }
+#earth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
 
-    .planet-aura {
-      position: absolute;
-      width: 62%;
-      height: 62%;
-      left: 19%;
-      top: 19%;
-      border-radius: 50%;
-      background: rgba(0, 111, 255, .18);
-      filter: blur(58px);
-      pointer-events: none;
-    }
+.earth-aura {
+  position: absolute;
+  width: 66%;
+  height: 66%;
+  left: 17%;
+  top: 17%;
+  border-radius: 50%;
+  background: rgba(0, 112, 255, .19);
+  filter: blur(65px);
+  pointer-events: none;
+}
 
-    .loading {
-      position: absolute;
-      z-index: 3;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      color: #b7eaff;
-      font-size: 10px;
-      letter-spacing: .18em;
-      white-space: nowrap;
-      pointer-events: none;
-      text-shadow: 0 0 12px #168cff;
-    }
+.loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  color: #b7eaff;
+  font-size: 10px;
+  letter-spacing: .18em;
+  white-space: nowrap;
+  text-shadow: 0 0 15px #168cff;
+}
 
-    .headline {
-      max-width: 700px;
-      color: #f5fbff;
-      font-size: clamp(20px, 3.5vw, 31px);
-      line-height: 1.35;
-      font-weight: 600;
-      letter-spacing: .105em;
-      text-indent: .105em;
-      text-shadow: 0 0 22px rgba(45, 155, 255, .28);
-      margin-top: -3px;
-    }
+.headline {
+  max-width: 720px;
+  color: #f5fbff;
+  font-size: clamp(19px, 3.5vw, 31px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .105em;
+  text-indent: .105em;
+  text-shadow: 0 0 25px rgba(48, 156, 255, .38);
+  margin-top: -6px;
+}
 
-    .subtitle {
-      max-width: 520px;
-      margin-top: 10px;
-      color: #a9c8e3;
-      font-size: clamp(12px, 1.8vw, 14px);
-      line-height: 1.7;
-      letter-spacing: .055em;
-    }
+.subtitle {
+  margin-top: 9px;
+  color: #a9c8e3;
+  font-size: clamp(12px, 1.8vw, 14px);
+  letter-spacing: .07em;
+  line-height: 1.7;
+}
 
-    .enter-button {
-      display: inline-flex;
-      min-width: 205px;
-      min-height: 49px;
-      align-items: center;
-      justify-content: center;
-      margin-top: 23px;
-      padding: 13px 27px;
-      border: 1px solid rgba(112, 213, 255, .85);
-      border-radius: 3px;
-      color: #fff;
-      background: linear-gradient(
-        110deg, rgba(0, 78, 155, .72), rgba(0, 139, 220, .48)
-      );
-      box-shadow:
-        0 0 22px rgba(0, 137, 255, .20),
-        inset 0 0 16px rgba(90, 200, 255, .10);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .20em;
-      transition: background .25s ease, box-shadow .25s ease,
-                  transform .25s ease;
-    }
+.enter {
+  min-width: 210px;
+  min-height: 50px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 23px;
+  padding: 14px 28px;
+  border: 1px solid rgba(115, 215, 255, .9);
+  border-radius: 3px;
+  background: linear-gradient(
+    110deg, rgba(0, 75, 160, .78), rgba(0, 145, 230, .45)
+  );
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  box-shadow:
+    0 0 22px rgba(0, 145, 255, .25),
+    inset 0 0 16px rgba(100, 210, 255, .12);
+  transition: .3s ease;
+}
 
-    .enter-button:hover,
-    .enter-button:focus-visible {
-      background: rgba(0, 135, 230, .55);
-      box-shadow: 0 0 30px rgba(0, 160, 255, .48);
-      transform: translateY(-2px);
-      outline: none;
-    }
+.enter:hover,
+.enter:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(0, 140, 235, .55);
+  box-shadow: 0 0 34px rgba(0, 165, 255, .55);
+  outline: none;
+}
 
-    .footer {
-      margin-top: 22px;
-      color: rgba(170, 207, 235, .62);
-      font-size: 9px;
-      letter-spacing: .19em;
-      text-indent: .19em;
-    }
+.footer {
+  margin-top: 20px;
+  color: rgba(170, 207, 235, .58);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-indent: .2em;
+}
 
-    @media (max-width: 600px) {
-      .welcome {
-        padding: 25px 14px 22px;
-      }
+@media (max-width: 600px) {
+  .screen {
+    padding: 24px 12px 20px;
+  }
 
-      .brand {
-        letter-spacing: .16em;
-        text-indent: .16em;
-      }
+  .brand {
+    letter-spacing: .15em;
+    text-indent: .15em;
+  }
 
-      .eyebrow {
-        letter-spacing: .20em;
-        text-indent: .20em;
-      }
+  .eyebrow {
+    letter-spacing: .20em;
+    text-indent: .20em;
+  }
 
-      .planet-stage {
-        width: min(91vw, 410px);
-        margin-top: 5px;
-      }
+  .earth-stage {
+    width: min(96vw, 460px);
+  }
 
-      .headline {
-        font-size: clamp(18px, 5vw, 25px);
-        letter-spacing: .065em;
-        text-indent: .065em;
-      }
+  .headline {
+    font-size: clamp(18px, 5vw, 25px);
+    letter-spacing: .055em;
+    text-indent: .055em;
+  }
 
-      .enter-button {
-        margin-top: 19px;
-      }
+  .enter {
+    margin-top: 19px;
+  }
+}
 
-      .footer {
-        margin-top: 18px;
-      }
-    }
+@media (max-height: 720px) and (min-width: 601px) {
+  .screen {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
 
-    @media (max-height: 720px) and (min-width: 601px) {
-      .welcome {
-        padding-top: 16px;
-        padding-bottom: 16px;
-      }
+  .earth-stage {
+    width: min(65vh, 450px);
+  }
 
-      .planet-stage {
-        width: min(64vh, 430px);
-      }
+  .brand-line {
+    margin-top: 8px;
+    margin-bottom: 9px;
+  }
 
-      .brand-rule {
-        margin-top: 8px;
-        margin-bottom: 10px;
-      }
+  .enter {
+    margin-top: 14px;
+  }
 
-      .enter-button {
-        margin-top: 15px;
-      }
+  .footer {
+    margin-top: 12px;
+  }
+}
 
-      .footer {
-        margin-top: 13px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .enter-button {
-        transition: none;
-      }
-    }
-  </style>
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    transition: none;
+  }
+}
+</style>
 </head>
 
 <body>
-  <div class="space"></div>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-
-  <main class="welcome">
-    <div class="brand">TENLVIOM1 CLOUD</div>
-    <div class="brand-rule"></div>
-    <div class="eyebrow">TECHNOLOGY FOR EVERYONE</div>
-
-    <div class="planet-stage">
-      <div class="planet-aura"></div>
-      <canvas id="earth-canvas" aria-label="Animated holographic Earth"></canvas>
-      <div class="loading" id="loading">CONNECTING TO EARTH...</div>
-    </div>
-
-    <h1 class="headline">ONE WORLD. ONE TECHNOLOGY.</h1>
-    <p class="subtitle">Connecting people. Empowering the future.</p>
-
-    <a class="enter-button" href="./index.html">ENTER PLATFORM</a>
-
-    <div class="footer">BUILDING THE FUTURE TOGETHER</div>
-  </main>
-
-  <script type="module">
-
-    try {
-      const THREE = await import(
-        "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      );
-
-      const canvas = document.getElementById("earth-canvas");
-      const stage = document.querySelector(".planet-stage");
-      const loading = document.getElementById("loading");
-
-      const scene = new THREE.Scene();
-
-      // Cámara más alejada: deja espacio alrededor de todo el planeta.
-      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-      camera.position.set(0, 0, 7.15);
-
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: "high-performance"
-      });
-
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio || 1, 1.6)
-      );
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
-
-      // Grupo principal: mantiene la Tierra siempre en el centro.
-      const earthGroup = new THREE.Group();
-      scene.add(earthGroup);
-
-      // Iluminación ambiental y luz principal.
-      scene.add(new THREE.AmbientLight(0x7898bd, 0.55));
-
-      const sunlight = new THREE.DirectionalLight(0xffffff, 2.4);
-      sunlight.position.set(-4, 2.5, 5);
-      scene.add(sunlight);
-
-      const rimLight = new THREE.PointLight(0x168cff, 2.1, 9);
-      rimLight.position.set(3, -1, 2);
-      scene.add(rimLight);
-
-      const radius = 1.30;
-      const loader = new THREE.TextureLoader();
-
-      const textureUrls = {
-        day: "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
-        night: "https://threejs.org/examples/textures/planets/earth_lights_2048.png",
-        clouds: "https://threejs.org/examples/textures/planets/earth_clouds_1024.png"
-      };
-
-      // Textura de reserva para evitar errores mientras cargan los mapas.
-      const fallbackData = new Uint8Array([0, 0, 0, 255]);
-      const fallbackTexture = new THREE.DataTexture(
-        fallbackData, 1, 1, THREE.RGBAFormat
-      );
-      fallbackTexture.needsUpdate = true;
-
-      const earthUniforms = {
-        dayMap: { value: fallbackTexture },
-        nightMap: { value: fallbackTexture },
-        sunDirection: {
-          value: new THREE.Vector3(-0.45, 0.35, 0.82).normalize()
-        }
-      };
-
-      // Material con transición entre el lado diurno y el nocturno.
-      const earthMaterial = new THREE.ShaderMaterial({
-        uniforms: earthUniforms,
-
-        vertexShader: `
-          varying vec2 vUv;
-          varying vec3 vNormalView;
-
-          void main() {
-            vUv = uv;
-            vNormalView = normalize(normalMatrix * normal);
-
-            gl_Position = projectionMatrix
-              * modelViewMatrix
-              * vec4(position, 1.0);
-          }
-        `,
-
-        fragmentShader: `
-          uniform sampler2D dayMap;
-          uniform sampler2D nightMap;
-          uniform vec3 sunDirection;
-
-          varying vec2 vUv;
-          varying vec3 vNormalView;
-
-          void main() {
-            vec3 normal = normalize(vNormalView);
-            vec3 lightDir = normalize(sunDirection);
-
-            float lightValue = dot(normal, lightDir);
-            float dayFactor = smoothstep(-0.16, 0.24, lightValue);
-
-            vec3 dayColor = texture2D(dayMap, vUv).rgb;
-            vec3 nightColor = texture2D(nightMap, vUv).rgb;
-
-            float daylight = max(lightValue, 0.0);
-
-            vec3 color =
-              dayColor * (0.16 + daylight * 1.05)
-              + nightColor * (1.0 - dayFactor) * 1.65;
-
-            gl_FragColor = vec4(color, 1.0);
-
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `
-      });
-
-      const earth = new THREE.Mesh(
-        new THREE.SphereGeometry(radius, 128, 128),
-        earthMaterial
-      );
-
-      earthGroup.add(earth);
-
-      // Carga controlada de texturas.
-      let successfulLoads = 0;
-      let failedLoads = 0;
-      let finishedLoads = 0;
-
-      function textureFinished(success) {
-        finishedLoads++;
-
-        if (success) {
-          successfulLoads++;
-        } else {
-          failedLoads++;
-        }
-
-        if (finishedLoads === 3) {
-          if (failedLoads === 0) {
-            loading.textContent = "EARTH SYSTEM ONLINE";
-          } else if (successfulLoads > 0) {
-            loading.textContent = "EARTH ONLINE · PARTIAL TEXTURES";
-          } else {
-            loading.textContent = "EARTH TEXTURES UNAVAILABLE";
-          }
-
-          setTimeout(() => {
-            loading.style.opacity = "0";
-            setTimeout(() => loading.remove(), 600);
-          }, 1200);
-        }
-      }
-
-      loader.load(
-        textureUrls.day,
-        texture => {
-          texture.colorSpace = THREE.SRGBColorSpace;
-          earthUniforms.dayMap.value = texture;
-          textureFinished(true);
-        },
-        undefined,
-        () => textureFinished(false)
-      );
-
-      loader.load(
-        textureUrls.night,
-        texture => {
-          texture.colorSpace = THREE.SRGBColorSpace;
-          earthUniforms.nightMap.value = texture;
-          textureFinished(true);
-        },
-        undefined,
-        () => textureFinished(false)
-      );
-
-      // Nubes: una capa independiente que gira ligeramente más rápido.
-      const cloudMaterial = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.24,
-        depthWrite: false,
-        roughness: 1
-      });
-
-      const clouds = new THREE.Mesh(
-        new THREE.SphereGeometry(radius * 1.012, 96, 96),
-        cloudMaterial
-      );
-
-      earthGroup.add(clouds);
-
-      loader.load(
-        textureUrls.clouds,
-        texture => {
-          texture.colorSpace = THREE.SRGBColorSpace;
-          cloudMaterial.map = texture;
-          cloudMaterial.needsUpdate = true;
-          textureFinished(true);
-        },
-        undefined,
-        () => textureFinished(false)
-      );
-
-      // Atmósfera exterior azul.
-      const atmosphere = new THREE.Mesh(
-        new THREE.SphereGeometry(radius * 1.075, 96, 96),
-        new THREE.MeshBasicMaterial({
-          color: 0x168cff,
-          side: THREE.BackSide,
-          transparent: true,
-          opacity: 0.24,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        })
-      );
-
-      earthGroup.add(atmosphere);
-
-      // Resplandor atmosférico más fino.
-      const innerGlow = new THREE.Mesh(
-        new THREE.SphereGeometry(radius * 1.025, 96, 96),
-        new THREE.MeshBasicMaterial({
-          color: 0x65dfff,
-          side: THREE.BackSide,
-          transparent: true,
-          opacity: 0.09,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        })
-      );
-
-      earthGroup.add(innerGlow);
-
-      // Órbitas: distintas inclinaciones y luminosidades.
-      const orbitGroup = new THREE.Group();
-      scene.add(orbitGroup);
-
-      function createOrbit(size, thickness, color, opacity, tilt) {
-        const orbit = new THREE.Mesh(
-          new THREE.TorusGeometry(size, thickness, 8, 240),
-          new THREE.MeshBasicMaterial({
-            color,
-            transparent: true,
-            opacity,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false
-          })
-        );
-
-        orbit.rotation.set(tilt[0], tilt[1], tilt[2]);
-        orbitGroup.add(orbit);
-        return orbit;
-      }
-
-      createOrbit(1.70, 0.006, 0x42caff, 0.62, [1.12, 0.15, 0.22]);
-      createOrbit(1.94, 0.004, 0x9deaff, 0.38, [0.72, 0.42, -0.48]);
-      createOrbit(2.12, 0.003, 0x168cff, 0.30, [1.38, -0.25, 0.65]);
-
-      // Pequeños puntos de luz recorren las órbitas.
-      const satellites = [];
-
-      for (let i = 0; i < 4; i++) {
-        const satellite = new THREE.Mesh(
-          new THREE.SphereGeometry(0.018, 16, 16),
-          new THREE.MeshBasicMaterial({
-            color: i % 2 === 0 ? 0xffffff : 0x55d7ff
-          })
-        );
-
-        orbitGroup.add(satellite);
-        satellites.push(satellite);
-      }
-
-      // Partículas espaciales discretas.
-      const particleCount = 420;
-      const positions = new Float32Array(particleCount * 3);
-
-      for (let i = 0; i < particleCount; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 2.25 + Math.random() * 2.1;
-
-        positions[i * 3] = Math.cos(angle) * distance;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 4.8;
-        positions[i * 3 + 2] = Math.sin(angle) * distance;
-      }
-
-      const particleGeometry = new THREE.BufferGeometry();
-      particleGeometry.setAttribute(
-        "position",
-        new THREE.BufferAttribute(positions, 3)
-      );
-
-      const particleMaterial = new THREE.PointsMaterial({
-        color: 0x8acfff,
-        size: 0.014,
-        transparent: true,
-        opacity: 0.55,
-        sizeAttenuation: true
-      });
-
-      const particles = new THREE.Points(
-        particleGeometry,
-        particleMaterial
-      );
-
-      scene.add(particles);
-
-      // Ajuste exacto del lienzo al espacio disponible.
-      function resizeEarth() {
-        const width = Math.max(stage.clientWidth, 1);
-        const height = Math.max(stage.clientHeight, 1);
-
-        renderer.setSize(width, height, false);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-      }
-
-      const resizeObserver = new ResizeObserver(resizeEarth);
-      resizeObserver.observe(stage);
-      resizeEarth();
-
-      // Estrellas de fondo: resolución adaptada a la pantalla.
-      const starCanvas = document.getElementById("starfield");
-      const starContext = starCanvas.getContext("2d");
-      let stars = [];
-
-      function resizeStars() {
-        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-
-        starCanvas.width = Math.round(width * ratio);
-        starCanvas.height = Math.round(height * ratio);
-        starContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        stars = Array.from({ length: 115 }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          radius: 0.35 + Math.random() * 1.05,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.4 + Math.random() * 0.8
-        }));
-      }
-
-      resizeStars();
-      window.addEventListener("resize", resizeStars);
-
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      const clock = new THREE.Clock();
-
-      function animate() {
-        requestAnimationFrame(animate);
-
-        const time = clock.getElapsedTime();
-        const motion = reducedMotion ? 0 : 1;
-
-        // Rotación suave y constante.
-        earth.rotation.y = time * 0.045 * motion;
-        clouds.rotation.y = time * 0.060 * motion;
-
-        // Órbitas con movimiento sutil.
-        orbitGroup.rotation.y = time * 0.018 * motion;
-        orbitGroup.rotation.z = Math.sin(time * 0.12) * 0.018 * motion;
-
-        particles.rotation.y = time * 0.006 * motion;
-
-        satellites.forEach((satellite, index) => {
-          const angle =
-            time * (0.22 + index * 0.025) * motion
-            + index * (Math.PI * 2 / satellites.length);
-
-          const distance = 1.70 + index * 0.13;
-
-          satellite.position.set(
-            Math.cos(angle) * distance,
-            Math.sin(angle * 0.7) * 0.16,
-            Math.sin(angle) * distance
-          );
-        });
-
-        if (!reducedMotion) {
-          const width = window.innerWidth;
-          const height = window.innerHeight;
-
-          starContext.clearRect(0, 0, width, height);
-
-          for (const star of stars) {
-            const alpha = 0.20 +
-              0.48 * (0.5 + 0.5 *
-                Math.sin(time * star.speed + star.phase));
-
-            starContext.beginPath();
-            starContext.arc(
-              star.x, star.y, star.radius, 0, Math.PI * 2
-            );
-
-            starContext.fillStyle =
-              `rgba(150, 215, 255, ${alpha})`;
-
-            starContext.fill();
-          }
-        }
-
-        renderer.render(scene, camera);
-      }
-
-      animate();
-
-    } catch (error) {
-      console.error("Tenlviom1 Cloud 3D initialization:", error);
-
-      const loading = document.getElementById("loading");
-      loading.textContent =
-        "3D VIEW UNAVAILABLE · PLEASE CHECK YOUR CONNECTION";
+<div class="space"></div>
+<canvas id="stars"></canvas>
+
+<main class="screen">
+  <div class="brand">TENLVIOM1 CLOUD</div>
+  <div class="brand-line"></div>
+  <div class="eyebrow">TECHNOLOGY FOR EVERYONE</div>
+
+  <div class="earth-stage">
+    <div class="earth-aura"></div>
+    <canvas id="earth" aria-label="Cinematic animated planet Earth"></canvas>
+    <div class="loading" id="loading">INITIALIZING GLOBAL SYSTEM...</div>
+  </div>
+
+  <h1 class="headline">ONE WORLD. ONE TECHNOLOGY.</h1>
+  <p class="subtitle">Connecting people. Empowering the future.</p>
+
+  <a class="enter" href="./index.html">ENTER PLATFORM</a>
+
+  <div class="footer">BUILDING THE FUTURE TOGETHER</div>
+</main>
+
+<script type="module">
+
+try {
+  const THREE = await import(
+    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  );
+
+  const canvas = document.getElementById("earth");
+  const stage = document.querySelector(".earth-stage");
+  const loading = document.getElementById("loading");
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 7.1);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: "high-performance"
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  const planet = new THREE.Group();
+  scene.add(planet);
+
+  const radius = 1.32;
+  const loader = new THREE.TextureLoader();
+  loader.crossOrigin = "anonymous";
+
+  // Iluminación cinematográfica.
+  scene.add(new THREE.AmbientLight(0x526d91, 0.5));
+
+  const sun = new THREE.DirectionalLight(0xffffff, 2.7);
+  sun.position.set(-4, 2.5, 5);
+  scene.add(sun);
+
+  const blueRim = new THREE.PointLight(0x087dff, 2.5, 10);
+  blueRim.position.set(3, -1.5, 2);
+  scene.add(blueRim);
+
+  const cyanRim = new THREE.PointLight(0x38caff, 1.2, 8);
+  cyanRim.position.set(-3, -2, -3);
+  scene.add(cyanRim);
+
+  // Texturas de la Tierra.
+  const urls = {
+    day: "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+    night: "https://threejs.org/examples/textures/planets/earth_lights_2048.png",
+    clouds: "https://threejs.org/examples/textures/planets/earth_clouds_1024.png"
+  };
+
+  const fallback = new THREE.DataTexture(
+    new Uint8Array([0, 0, 0, 255]),
+    1, 1, THREE.RGBAFormat
+  );
+  fallback.needsUpdate = true;
+
+  const uniforms = {
+    dayMap: { value: fallback },
+    nightMap: { value: fallback },
+    sunDirection: {
+      value: new THREE.Vector3(-0.55, 0.35, 0.78).normalize()
     }
-  </script>
+  };
+
+  // Material diurno/nocturno con transición suave.
+  const surfaceMaterial = new THREE.ShaderMaterial({
+    uniforms,
+
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vWorldNormal;
+
+      void main() {
+        vUv = uv;
+        vWorldNormal = normalize(mat3(modelMatrix) * normal);
+
+        gl_Position = projectionMatrix
+          * modelViewMatrix
+          * vec4(position, 1.0);
+      }
+    `,
+
+    fragmentShader: `
+      uniform sampler2D dayMap;
+      uniform sampler2D nightMap;
+      uniform vec3 sunDirection;
+
+      varying vec2 vUv;
+      varying vec3 vWorldNormal;
+
+      void main() {
+        vec3 normal = normalize(vWorldNormal);
+        float lightValue = dot(normal, normalize(sunDirection));
+
+        float dayBlend = smoothstep(-0.12, 0.28, lightValue);
+
+        vec3 dayColor = texture2D(dayMap, vUv).rgb;
+        vec3 nightColor = texture2D(nightMap, vUv).rgb;
+
+        float daylight = max(lightValue, 0.0);
+
+        vec3 day = dayColor * (0.18 + daylight * 1.12);
+        vec3 night = nightColor * 1.7;
+
+        vec3 finalColor = mix(night, day, dayBlend);
+
+        gl_FragColor = vec4(finalColor, 1.0);
+
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `
+  });
+
+  const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 144, 144),
+    surfaceMaterial
+  );
+
+  planet.add(earth);
+
+  // Carga de texturas sin bloquear la animación.
+  let completed = 0;
+  let failed = 0;
+
+  function textureResult(ok) {
+    completed++;
+    if (!ok) failed++;
+
+    if (completed === 3) {
+      loading.textContent = failed === 0
+        ? "GLOBAL SYSTEM ONLINE"
+        : "SYSTEM ONLINE · SOME DETAILS UNAVAILABLE";
+
+      setTimeout(() => {
+        loading.style.opacity = "0";
+        setTimeout(() => loading.remove(), 700);
+      }, 1100);
+    }
+  }
+
+  loader.load(
+    urls.day,
+    texture => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      uniforms.dayMap.value = texture;
+      textureResult(true);
+    },
+    undefined,
+    () => textureResult(false)
+  );
+
+  loader.load(
+    urls.night,
+    texture => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      uniforms.nightMap.value = texture;
+      textureResult(true);
+    },
+    undefined,
+    () => textureResult(false)
+  );
+
+  // Capa independiente de nubes.
+  const cloudMaterial = new THREE.MeshLambertMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.30,
+    depthWrite: false
+  });
+
+  const cloudLayer = new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 1.012, 128, 128),
+    cloudMaterial
+  );
+
+  planet.add(cloudLayer);
+
+  loader.load(
+    urls.clouds,
+    texture => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      cloudMaterial.map = texture;
+      cloudMaterial.needsUpdate = true;
+      textureResult(true);
+    },
+    undefined,
+    () => textureResult(false)
+  );
+
+  // Atmósfera: brillo más fuerte en el borde del planeta.
+  const atmosphereMaterial = new THREE.ShaderMaterial({
+    transparent: true,
+    side: THREE.BackSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vView;
+
+      void main() {
+        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+        vNormal = normalize(mat3(modelMatrix) * normal);
+        vView = normalize(cameraPosition - worldPosition.xyz);
+
+        gl_Position = projectionMatrix
+          * viewMatrix
+          * worldPosition;
+      }
+    `,
+
+    fragmentShader: `
+      varying vec3 vNormal;
+      varying vec3 vView;
+
+      void main() {
+        float fresnel = 1.0 - max(
+          dot(normalize(vNormal), normalize(vView)), 0.0
+        );
+
+        float glow = pow(fresnel, 2.7);
+        vec3 blue = vec3(0.02, 0.35, 1.0);
+        vec3 cyan = vec3(0.10, 0.75, 1.0);
+
+        vec3 color = mix(blue, cyan, glow * 0.8);
+
+        gl_FragColor = vec4(color, glow * 0.85);
+      }
+    `
+  });
+
+  planet.add(new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 1.12, 128, 128),
+    atmosphereMaterial
+  ));
+
+  // Segundo halo exterior, muy sutil.
+  planet.add(new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 1.18, 96, 96),
+    new THREE.MeshBasicMaterial({
+      color: 0x087dff,
+      side: THREE.BackSide,
+      transparent: true,
+      opacity: 0.055,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  ));
+
+  // Órbitas elípticas con distintas inclinaciones.
+  const orbitGroup = new THREE.Group();
+  scene.add(orbitGroup);
+
+  function makeOrbit(rx, ry, thickness, color, opacity, rotation) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(1, thickness, 8, 240),
+      new THREE.MeshBasicMaterial({
+        color,
+        transparent: true,
+        opacity,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+
+    ring.scale.set(rx, ry, 1);
+    ring.rotation.set(...rotation);
+    orbitGroup.add(ring);
+    return ring;
+  }
+
+  makeOrbit(1.72, 1.42, 0.006, 0x36baff, 0.55, [1.05, 0.1, 0.25]);
+  makeOrbit(1.96, 1.52, 0.004, 0x9deaff, 0.30, [0.7, 0.4, -0.5]);
+  makeOrbit(2.12, 1.67, 0.003, 0x168cff, 0.24, [1.35, -0.2, 0.65]);
+
+  // Arcos luminosos parciales: energía en movimiento.
+  function makeArc(radiusValue, start, end, tilt, color, opacity) {
+    const points = [];
+
+    for (let i = 0; i <= 100; i++) {
+      const t = start + (end - start) * i / 100;
+      points.push(new THREE.Vector3(
+        Math.cos(t) * radiusValue,
+        Math.sin(t) * radiusValue * 0.82,
+        0
+      ));
+    }
+
+    const curve = new THREE.CatmullRomCurve3(points);
+
+    const arc = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 100, 0.009, 6, false),
+      new THREE.MeshBasicMaterial({
+        color,
+        transparent: true,
+        opacity,
+        blending: THREE.AdditiveBlending
+      })
+    );
+
+    arc.rotation.set(...tilt);
+    orbitGroup.add(arc);
+  }
+
+  makeArc(1.83, -0.35, 1.65, [1.08, 0.1, 0.25], 0x70dfff, 0.8);
+  makeArc(2.02, 2.7, 4.7, [0.7, 0.4, -0.5], 0x168cff, 0.65);
+  makeArc(2.13, 4.9, 6.0, [1.35, -0.2, 0.65], 0xc3f3ff, 0.5);
+
+  // Satélites luminosos.
+  const satellites = [];
+
+  for (let i = 0; i < 4; i++) {
+    const satellite = new THREE.Mesh(
+      new THREE.SphereGeometry(0.022, 16, 16),
+      new THREE.MeshBasicMaterial({
+        color: i % 2 ? 0x55dfff : 0xffffff
+      })
+    );
+
+    orbitGroup.add(satellite);
+    satellites.push(satellite);
+  }
+
+  // Polvo cósmico.
+  const count = 480;
+  const particlePositions = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 2.25 + Math.random() * 2.2;
+
+    particlePositions[i * 3] = Math.cos(angle) * distance;
+    particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 5;
+    particlePositions[i * 3 + 2] = Math.sin(angle) * distance;
+  }
+
+  const dustGeometry = new THREE.BufferGeometry();
+  dustGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(particlePositions, 3)
+  );
+
+  const dust = new THREE.Points(
+    dustGeometry,
+    new THREE.PointsMaterial({
+      color: 0x9bdcff,
+      size: 0.014,
+      transparent: true,
+      opacity: 0.55,
+      sizeAttenuation: true
+    })
+  );
+
+  scene.add(dust);
+
+  // Tamaño correcto del planeta en cualquier pantalla.
+  function resize() {
+    const width = Math.max(stage.clientWidth, 1);
+    const height = Math.max(stage.clientHeight, 1);
+
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(stage);
+  resize();
+
+  // Estrellas de fondo con parpadeo suave.
+  const starCanvas = document.getElementById("stars");
+  const ctx = starCanvas.getContext("2d");
+  let stars = [];
+
+  function resizeStars() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    starCanvas.width = Math.round(w * ratio);
+    starCanvas.height = Math.round(h * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    stars = Array.from({ length: 130 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.35 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.3 + Math.random() * 0.8
+    }));
+  }
+
+  resizeStars();
+  window.addEventListener("resize", resizeStars);
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const t = clock.getElapsedTime();
+    const motion = reducedMotion ? 0 : 1;
+
+    // La Tierra nunca se apaga ni desaparece.
+    earth.rotation.y = t * 0.045 * motion;
+    cloudLayer.rotation.y = t * 0.059 * motion;
+
+    orbitGroup.rotation.y = t * 0.018 * motion;
+    orbitGroup.rotation.z = Math.sin(t * 0.13) * 0.012 * motion;
+    dust.rotation.y = t * 0.006 * motion;
+
+    satellites.forEach((satellite, i) => {
+      const angle = t * (0.20 + i * 0.025) * motion
+        + i * Math.PI * 2 / satellites.length;
+
+      const distance = 1.72 + i * 0.12;
+
+      satellite.position.set(
+        Math.cos(angle) * distance,
+        Math.sin(angle * 0.8) * 0.18,
+        Math.sin(angle) * distance
+      );
+    });
+
+    if (!reducedMotion) {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (const star of stars) {
+        const alpha = 0.18 + 0.48 * (
+          0.5 + 0.5 * Math.sin(t * star.speed + star.phase)
+        );
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(165, 220, 255, ${alpha})`;
+        ctx.fill();
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+} catch (error) {
+  console.error("Tenlviom1 Cloud visual engine:", error);
+
+  const loading = document.getElementById("loading");
+  loading.textContent = "3D VIEW UNAVAILABLE — CHECK CONNECTION";
+}
+</script>
 </body>
 </html>
