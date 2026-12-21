@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020817">
+<title>Tenlviom1 Cloud | Enter the Future</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #020817;
+  color: #e8f7ff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.welcome {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.logo {
+  color: #58dfff;
+  font-size: clamp(25px, 6vw, 48px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #008cff;
+  animation: appear 2s ease both;
+}
+
+.portal {
+  width: 190px;
+  height: 190px;
+  border: 2px solid #168bff;
+  border-radius: 50%;
+  margin: 40px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    0 0 20px #087cff,
+    inset 0 0 25px #087cff;
+  animation: portalGlow 3s ease-in-out infinite;
+}
+
+.portal-inner {
+  width: 145px;
+  height: 145px;
+  border: 1px solid #58dfff;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #168bff;
+  animation: rotate 8s linear infinite;
+}
+
+h1 {
+  font-size: clamp(24px, 5vw, 38px);
+  margin-bottom: 15px;
+  color: #58dfff;
+}
+
+p {
+  color: #b7eaff;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.enter {
+  display: inline-block;
+  padding: 16px 35px;
+  color: white;
+  text-decoration: none;
+  background: #0879d1;
+  border: 1px solid #58dfff;
+  border-radius: 8px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  box-shadow: 0 0 20px #087cff;
+  transition: 0.3s;
+}
+
+.enter:hover {
+  background: #109be9;
+  box-shadow: 0 0 35px #00aaff;
+  transform: scale(1.05);
+}
+
+.tagline {
+  margin-top: 35px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #65bfff;
+}
+
+@keyframes portalGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px #087cff,
+                inset 0 0 25px #087cff;
+  }
+  50% {
+    box-shadow: 0 0 45px #00aaff,
+                inset 0 0 40px #168bff;
+  }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<main class="welcome">
+
+  <div class="logo">☁ TENLVIOM1 CLOUD</div>
+
+  <div class="portal">
+    <div class="portal-inner"></div>
+  </div>
+
+  <h1>THE FUTURE IS OPEN</h1>
+
+  <p>
+    Technology for Everyone.<br>
+    Building Together.
+  </p>
+
+  <a class="enter" href="./index.html">
+    ENTER PLATFORM →
+  </a>
+
+  <div class="tagline">
+    AI · CLOUD · AUTOMATION · INNOVATION
+  </div>
+
+</main>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resize() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * ratio;
+  canvas.height = window.innerHeight * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  particles = Array.from({length: 65}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 2 + 1,
+    speed: Math.random() * 0.6 + 0.2
+  }));
+}
+
+function animate() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if (p.y < 0) {
+      p.y = window.innerHeight;
+      p.x = Math.random() * window.innerWidth;
+    }
+
+    ctx.fillStyle = "#39bfff";
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#087cff";
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+window.addEventListener("resize", resize);
+animate();
+</script>
+
+</body>
+</html>
