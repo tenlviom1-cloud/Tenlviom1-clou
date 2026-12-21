@@ -323,6 +323,14 @@
   box-shadow: 0 0 12px rgba(22, 139, 255, 0.35);
   border-radius: 16px;
 }
+    .cross-layout .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cross-layout .card:active {
+  transform: scale(1.03);
+  box-shadow: 0 0 22px rgba(22, 139, 255, 0.65);
+}
 
 .card-top {
   grid-area: top;
