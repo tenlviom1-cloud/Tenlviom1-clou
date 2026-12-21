@@ -47,7 +47,28 @@
     }
 
     /* HEADER */
+.language-selector {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
 
+.language-selector button {
+  background: rgba(0, 100, 255, 0.18);
+  color: #8edfff;
+  border: 1px solid #168bff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.language-selector button:hover {
+  background: #087cff;
+  color: white;
+}
     header {
       padding: 24px 7%;
       display: flex;
@@ -237,7 +258,11 @@
 
   <header>
     <div class="logo">☁ TENLVIOM1 CLOUD</div>
-
+<div class="language-selector">
+  <button onclick="changeLanguage('en')">🇬🇧 EN</button>
+  <button onclick="changeLanguage('es')">🇪🇸 ES</button>
+  <button onclick="changeLanguage('zh')">🇨🇳 中文</button>
+</div>
     <nav>
       <a href="#home">Home</a>
       <a href="#services">Technology</a>
@@ -529,6 +554,71 @@
     }
 
   </script>
+<script>
+const translations = {
+  en: {
+    home: "Home",
+    technology: "Technology",
+    about: "About",
+    welcome: "Welcome to Tenlviom1 Cloud",
+    description: "Technology for Everyone. Artificial Intelligence, Cloud Computing and Digital Innovation.",
+    explore: "Explore Our Platform",
+    ourTechnology: "Our Technology",
+    ai: "Artificial Intelligence",
+    aiText: "Discover intelligent technology and future AI solutions.",
+    storage: "Cloud Storage",
+    storageText: "A vision for secure and accessible digital storage."
+  },
+  es: {
+    home: "Inicio",
+    technology: "Tecnología",
+    about: "Nosotros",
+    welcome: "Bienvenido a Tenlviom1 Cloud",
+    description: "Tecnología para todos. Inteligencia artificial, computación en la nube e innovación digital.",
+    explore: "Explora nuestra plataforma",
+    ourTechnology: "Nuestra tecnología",
+    ai: "Inteligencia artificial",
+    aiText: "Descubre tecnología inteligente y futuras soluciones de IA.",
+    storage: "Almacenamiento en la nube",
+    storageText: "Una visión de almacenamiento digital seguro y accesible."
+  },
+  zh: {
+    home: "首页",
+    technology: "科技",
+    about: "关于我们",
+    welcome: "欢迎来到 Tenlviom1 Cloud",
+    description: "人人享有科技。人工智能、云计算与数字创新。",
+    explore: "探索我们的平台",
+    ourTechnology: "我们的科技",
+    ai: "人工智能",
+    aiText: "探索智能科技与未来人工智能解决方案。",
+    storage: "云存储",
+    storageText: "安全、便捷的数字存储愿景。"
+  }
+};
 
+function changeLanguage(language) {
+  const t = translations[language];
+
+  document.documentElement.lang =
+    language === "zh" ? "zh-CN" : language;
+
+  document.querySelector('nav a[href="#home"]').textContent = t.home;
+  document.querySelector('nav a[href="#services"]').textContent = t.technology;
+  document.querySelector('nav a[href="#about"]').textContent = t.about;
+  document.querySelector(".hero h1").textContent = t.welcome;
+  document.querySelector(".hero p").textContent = t.description;
+  document.querySelector(".hero .button").textContent = t.explore;
+  document.querySelector(".section-title").textContent = t.ourTechnology;
+
+  const cards = document.querySelectorAll(".card");
+  cards[0].querySelector("h3").textContent = t.ai;
+  cards[0].querySelector("p").textContent = t.aiText;
+  cards[1].querySelector("h3").textContent = t.storage;
+  cards[1].querySelector("p").textContent = t.storageText;
+}
+
+changeLanguage("en");
+</script>
 </body>
 </html>
