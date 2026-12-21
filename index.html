@@ -384,6 +384,37 @@ transition: all 0.3s ease;
   margin-bottom: 12px;
   text-align: center;
 }
+   /* Animacion de entrada de las tarjetas */
+.cross-layout .card {
+  animation: cardEntrance 0.8s ease both;
+}
+
+.cross-layout .card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.cross-layout .card:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.cross-layout .card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.cross-layout .card:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 
   </style>
 </head>
 
