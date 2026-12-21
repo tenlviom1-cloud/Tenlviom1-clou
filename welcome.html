@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#020817">
-<title>Tenlviom1 Cloud | Enter the Future</title>
+<title>TENLVIOM1 CLOUD | The Future Is Open</title>
 
 <style>
 * {
@@ -22,7 +22,7 @@ body {
   overflow: hidden;
 }
 
-#particles {
+#universe {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -32,105 +32,164 @@ body {
 
 .welcome {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 25px;
+  padding: 24px;
+  isolation: isolate;
 }
 
-.logo {
-  color: #58dfff;
-  font-size: clamp(25px, 6vw, 48px);
-  font-weight: bold;
+.eyebrow {
+  color: #76cfff;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 24px;
+  animation: fadeIn 2s ease both;
+}
+
+.brand {
+  color: #eafaff;
+  font-size: clamp(29px, 7vw, 58px);
+  font-weight: 800;
   letter-spacing: 3px;
-  text-shadow: 0 0 15px #008cff;
-  animation: appear 2s ease both;
+  text-shadow: 0 0 12px #168bff, 0 0 35px #087cff;
+  animation: brandAppear 1.8s ease both;
 }
 
-.portal {
-  width: 190px;
-  height: 190px;
-  border: 2px solid #168bff;
+.brand span {
+  color: #39caff;
+}
+
+.core {
+  position: relative;
+  width: min(65vw, 270px);
+  aspect-ratio: 1;
+  margin: 42px 0;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(48, 177, 255, .75);
   border-radius: 50%;
-  margin: 40px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  box-shadow: 0 0 22px rgba(0, 136, 255, .35);
+}
+
+.ring-one {
+  animation: spin 12s linear infinite;
+  border-top: 3px solid #65dcff;
+}
+
+.ring-two {
+  inset: 13%;
+  border-style: dashed;
+  animation: spinReverse 18s linear infinite;
+}
+
+.ring-three {
+  inset: 27%;
+  border-width: 2px;
+  border-color: #b7efff;
+  box-shadow: 0 0 30px #087cff;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.core-light {
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #b8f4ff;
   box-shadow:
-    0 0 20px #087cff,
-    inset 0 0 25px #087cff;
-  animation: portalGlow 3s ease-in-out infinite;
+    0 0 18px #fff,
+    0 0 45px #168bff,
+    0 0 90px #087cff;
+  animation: pulse 2s ease-in-out infinite;
 }
 
-.portal-inner {
-  width: 145px;
-  height: 145px;
-  border: 1px solid #58dfff;
+.orbit-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
   border-radius: 50%;
-  box-shadow: 0 0 25px #168bff;
-  animation: rotate 8s linear infinite;
+  box-shadow: 0 0 15px #35caff;
+  top: 0;
+  left: 50%;
 }
 
-h1 {
-  font-size: clamp(24px, 5vw, 38px);
-  margin-bottom: 15px;
-  color: #58dfff;
+.message {
+  font-size: clamp(21px, 5vw, 34px);
+  letter-spacing: 3px;
+  color: #ffffff;
+  margin-bottom: 14px;
+  text-shadow: 0 0 15px #087cff;
 }
 
-p {
-  color: #b7eaff;
+.subtitle {
+  color: #a9dfff;
   line-height: 1.8;
+  font-size: 15px;
   margin-bottom: 30px;
 }
 
 .enter {
   display: inline-block;
-  padding: 16px 35px;
+  padding: 17px 38px;
+  border: 1px solid #58dfff;
+  border-radius: 5px;
+  background: linear-gradient(110deg, #0755a8, #078ed5);
   color: white;
   text-decoration: none;
-  background: #0879d1;
-  border: 1px solid #58dfff;
-  border-radius: 8px;
+  font-size: 13px;
   font-weight: bold;
-  letter-spacing: 2px;
-  box-shadow: 0 0 20px #087cff;
-  transition: 0.3s;
+  letter-spacing: 3px;
+  box-shadow: 0 0 20px rgba(0, 136, 255, .5);
+  transition: .3s ease;
 }
 
 .enter:hover {
-  background: #109be9;
-  box-shadow: 0 0 35px #00aaff;
-  transform: scale(1.05);
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px #168bff;
 }
 
-.tagline {
-  margin-top: 35px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #65bfff;
+.enter:active {
+  transform: scale(.97);
 }
 
-@keyframes portalGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px #087cff,
-                inset 0 0 25px #087cff;
-  }
-  50% {
-    box-shadow: 0 0 45px #00aaff,
-                inset 0 0 40px #168bff;
-  }
+.footer-line {
+  position: absolute;
+  bottom: 24px;
+  color: #548dbb;
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
-@keyframes rotate {
+@keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
+@keyframes spinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(.94); opacity: .8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes brandAppear {
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -145,19 +204,32 @@ p {
 
 <body>
 
-<canvas id="particles"></canvas>
+<canvas id="universe"></canvas>
 
 <main class="welcome">
 
-  <div class="logo">☁ TENLVIOM1 CLOUD</div>
-
-  <div class="portal">
-    <div class="portal-inner"></div>
+  <div class="eyebrow">
+    GLOBAL TECHNOLOGY PLATFORM
   </div>
 
-  <h1>THE FUTURE IS OPEN</h1>
+  <div class="brand">
+    TENLVIOM1 <span>CLOUD</span>
+  </div>
 
-  <p>
+  <div class="core">
+    <div class="ring ring-one">
+      <div class="orbit-dot"></div>
+    </div>
+    <div class="ring ring-two"></div>
+    <div class="ring ring-three"></div>
+    <div class="core-light"></div>
+  </div>
+
+  <h1 class="message">
+    ONE WORLD. ONE TECHNOLOGY.
+  </h1>
+
+  <p class="subtitle">
     Technology for Everyone.<br>
     Building Together.
   </p>
@@ -166,57 +238,65 @@ p {
     ENTER PLATFORM →
   </a>
 
-  <div class="tagline">
+  <div class="footer-line">
     AI · CLOUD · AUTOMATION · INNOVATION
   </div>
 
 </main>
 
 <script>
-const canvas = document.getElementById("particles");
+const canvas = document.getElementById("universe");
 const ctx = canvas.getContext("2d");
-let particles = [];
 
-function resize() {
+let stars = [];
+
+function resizeUniverse() {
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
   canvas.width = window.innerWidth * ratio;
   canvas.height = window.innerHeight * ratio;
+
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  particles = Array.from({length: 65}, () => ({
+  stars = Array.from({length: 90}, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    size: Math.random() * 2 + 1,
-    speed: Math.random() * 0.6 + 0.2
+    size: Math.random() * 1.8 + .4,
+    speed: Math.random() * .45 + .1
   }));
 }
 
-function animate() {
+function animateUniverse() {
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-  particles.forEach(p => {
-    p.y -= p.speed;
+  stars.forEach(star => {
+    star.y -= star.speed;
 
-    if (p.y < 0) {
-      p.y = window.innerHeight;
-      p.x = Math.random() * window.innerWidth;
+    if (star.y < 0) {
+      star.y = window.innerHeight;
+      star.x = Math.random() * window.innerWidth;
     }
 
-    ctx.fillStyle = "#39bfff";
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+
+    ctx.fillStyle = "#69cfff";
     ctx.shadowBlur = 12;
     ctx.shadowColor = "#087cff";
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
     ctx.fill();
   });
 
-  requestAnimationFrame(animate);
+  requestAnimationFrame(animateUniverse);
 }
 
-resize();
-window.addEventListener("resize", resize);
-animate();
+resizeUniverse();
+window.addEventListener("resize", resizeUniverse);
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  animateUniverse();
+} else {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
 </script>
 
 </body>
