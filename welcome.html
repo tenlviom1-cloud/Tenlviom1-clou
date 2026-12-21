@@ -4,256 +4,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030817">
-<title>TENLVIOM1 CLOUD | Welcome</title>
+<meta name="theme-color" content="#020817">
+<title>TENLVIOM1 CLOUD</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:radial-gradient(ellipse at center,#102e50,#030817 72%);
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at 50% 48%, #102b50 0%, #07152c 35%, #030817 75%);
-  color: #eefaff;
-  font-family: Arial, Helvetica, sans-serif;
-  text-align: center;
+.scene{
+ min-height:100vh;
+ min-height:100dvh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ padding:20px;
+ isolation:isolate;
 }
 
-.scene {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 18px;
-  position: relative;
-  isolation: isolate;
+#space{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-1;
 }
 
-.scene::before {
-  content: "";
-  position: absolute;
-  width: min(90vw, 650px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #087bff;
-  filter: blur(130px);
-  opacity: .13;
-  z-index: -1;
+.brand{
+ font-size:clamp(20px,4vw,30px);
+ font-weight:bold;
+ letter-spacing:.25em;
+ text-align:center;
+ text-shadow:0 0 25px #29bfff;
 }
 
-.brand {
-  font-size: clamp(20px, 4vw, 30px);
-  font-weight: 700;
-  letter-spacing: .28em;
-  margin-bottom: 12px;
-  text-shadow: 0 0 22px #36baff88;
+.tagline{
+ color:#a9dfff;
+ font-size:11px;
+ letter-spacing:.35em;
+ margin-top:12px;
+ text-align:center;
 }
 
-.tagline {
-  color: #a9cce9;
-  font-size: 11px;
-  letter-spacing: .38em;
-  margin-bottom: 38px;
+.planet{
+ width:min(88vw,520px);
+ aspect-ratio:1;
+ position:relative;
+ margin:10px 0;
+ filter:drop-shadow(0 0 35px #168cff66);
 }
 
-.portal-wrap {
-  width: min(76vw, 390px);
-  aspect-ratio: 1;
-  perspective: 1000px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  animation: float 6s ease-in-out infinite;
+#planetCanvas{
+ width:100%;
+ height:100%;
+ display:block;
 }
 
-.portal {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  border-radius: 50%;
-  transform-style: preserve-3d;
-  transform: rotateX(12deg);
-  background:
-    radial-gradient(circle,
-      #06152a 0%,
-      #0a2b50 34%,
-      #087dce 54%,
-      #64eaff 58%,
-      #07539b 62%,
-      #06162e 70%,
-      transparent 72%);
-  box-shadow:
-    0 0 22px #20bfff88,
-    0 0 65px #087bff66,
-    inset 0 0 35px #54dfff66;
+.enter{
+ margin-top:5px;
+ padding:16px 42px;
+ border:1px solid #65dfff;
+ border-radius:40px;
+ background:linear-gradient(110deg,#07518e,#087bdc);
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:.2em;
+ box-shadow:0 0 28px #168cff88;
+ transition:.3s;
 }
 
-.ring {
-  position: absolute;
-  inset: 5%;
-  border-radius: 50%;
-  border: 2px solid #8ceeff;
-  box-shadow:
-    0 0 12px #42cfff,
-    inset 0 0 14px #42cfff88;
+.enter:hover{
+ box-shadow:0 0 45px #48dfff;
+ transform:translateY(-3px);
 }
 
-.ring.one {
-  animation: rotate 18s linear infinite;
+.footer{
+ margin-top:22px;
+ color:#789bbd;
+ font-size:10px;
+ letter-spacing:.2em;
 }
 
-.ring.two {
-  inset: 12%;
-  border-color: #168dff;
-  border-width: 5px;
-  border-style: double;
-  animation: rotate-reverse 24s linear infinite;
+@media(max-height:650px){
+ .planet{width:min(65vh,380px)}
+ .tagline{margin-top:7px}
+ .footer{margin-top:12px}
 }
 
-.ring.three {
-  inset: 20%;
-  border-color: #d7fbff;
-  border-width: 1px;
-  opacity: .75;
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.core {
-  position: absolute;
-  inset: 29%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 30%,
-      #d8fbff 0%,
-      #5bdcff 9%,
-      #087bce 28%,
-      #061b3c 66%,
-      #020817 100%);
-  box-shadow:
-    0 0 35px #24caff,
-    0 0 85px #087bff88,
-    inset 0 0 25px #b5f6ff88;
-  animation: breathe 4s ease-in-out infinite;
-}
-
-.core::after {
-  content: "";
-  position: absolute;
-  inset: 13%;
-  border-radius: 50%;
-  border: 1px solid #c8f8ff99;
-  box-shadow: 0 0 20px #54ddff;
-}
-
-.orbit {
-  position: absolute;
-  inset: -5%;
-  border-radius: 50%;
-  border: 1px solid #80eaff88;
-  transform: rotateX(68deg) rotateZ(-20deg);
-  box-shadow: 0 0 18px #1eacff77;
-}
-
-.orbit.second {
-  inset: -9%;
-  transform: rotateX(68deg) rotateZ(65deg);
-  border-color: #248cff88;
-}
-
-.portal::after {
-  content: "";
-  position: absolute;
-  inset: 2%;
-  border-radius: 50%;
-  border: 1px solid #b6f6ff99;
-  box-shadow: 0 0 30px #29bfff66;
-}
-
-.enter {
-  margin-top: 42px;
-  padding: 16px 42px;
-  border: 1px solid #76dcff;
-  border-radius: 40px;
-  color: #effcff;
-  background: linear-gradient(110deg, #07518e88, #087bdc88);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: .22em;
-  box-shadow: 0 0 24px #159dff55;
-  transition: .3s ease;
-}
-
-.enter:hover {
-  background: #087bdc;
-  box-shadow: 0 0 35px #38caffaa;
-  transform: translateY(-3px);
-}
-
-.footer {
-  margin-top: 26px;
-  color: #789bbd;
-  font-size: 10px;
-  letter-spacing: .2em;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-13px); }
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes rotate-reverse {
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: .45; transform: scale(.97); }
-  50% { opacity: 1; transform: scale(1.03); }
-}
-
-@keyframes breathe {
-  0%, 100% { transform: scale(.96); }
-  50% { transform: scale(1.05); }
-}
-
-@media (max-width: 480px) {
-  .tagline {
-    font-size: 9px;
-    letter-spacing: .25em;
-    margin-bottom: 28px;
-  }
-
-  .portal-wrap {
-    width: min(78vw, 330px);
-  }
-
-  .enter {
-    margin-top: 34px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
+@media(prefers-reduced-motion:reduce){
+ .enter{transition:none}
 }
 </style>
 </head>
@@ -261,24 +110,171 @@ body {
 <body>
 <main class="scene">
 
-  <div class="brand">TENLVIOM1 CLOUD</div>
-  <div class="tagline">ONE WORLD. ONE TECHNOLOGY.</div>
+<canvas id="space"></canvas>
 
-  <div class="portal-wrap" aria-label="Floating blue holographic portal">
-    <div class="portal">
-      <div class="ring one"></div>
-      <div class="ring two"></div>
-      <div class="ring three"></div>
-      <div class="core"></div>
-      <div class="orbit"></div>
-      <div class="orbit second"></div>
-    </div>
-  </div>
+<div class="brand">TENLVIOM1 CLOUD</div>
+<div class="tagline">ONE WORLD. ONE TECHNOLOGY.</div>
 
-  <a class="enter" href="./index.html">ENTER PLATFORM</a>
+<div class="planet">
+ <canvas id="planetCanvas"></canvas>
+</div>
 
-  <div class="footer">BUILDING THE FUTURE TOGETHER</div>
+<a class="enter" href="./index.html">ENTER PLATFORM</a>
+
+<div class="footer">BUILDING THE FUTURE TOGETHER</div>
 
 </main>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const canvas=document.getElementById('planetCanvas');
+
+const renderer=new THREE.WebGLRenderer({
+ canvas,
+ alpha:true,
+ antialias:true
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(520,520,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+const scene=new THREE.Scene();
+
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+camera.position.z=5.5;
+
+scene.add(new THREE.AmbientLight(0x9bdcff,1.4));
+
+const light=new THREE.PointLight(0x48caff,45);
+light.position.set(-3,2,4);
+scene.add(light);
+
+const globe=new THREE.Group();
+scene.add(globe);
+
+const geometry=new THREE.SphereGeometry(1.35,96,96);
+
+const material=new THREE.MeshPhysicalMaterial({
+ color:0x087bc7,
+ metalness:.35,
+ roughness:.28,
+ emissive:0x043c70,
+ emissiveIntensity:.8,
+ clearcoat:1,
+ clearcoatRoughness:.2
+});
+
+const earth=new THREE.Mesh(geometry,material);
+globe.add(earth);
+
+// Superficie luminosa de la atmósfera
+const atmosphere=new THREE.Mesh(
+ new THREE.SphereGeometry(1.39,96,96),
+ new THREE.MeshBasicMaterial({
+  color:0x28bfff,
+  transparent:true,
+  opacity:.16,
+  side:THREE.BackSide
+ })
+);
+globe.add(atmosphere);
+
+// Líneas holográficas sobre el planeta
+const grid=new THREE.Mesh(
+ new THREE.SphereGeometry(1.365,36,24),
+ new THREE.MeshBasicMaterial({
+  color:0x8ceeff,
+  wireframe:true,
+  transparent:true,
+  opacity:.12
+ })
+);
+globe.add(grid);
+
+// Anillos orbitales
+function makeOrbit(radius,color,tilt){
+ const ring=new THREE.Mesh(
+  new THREE.TorusGeometry(radius,.009,8,180),
+  new THREE.MeshBasicMaterial({
+   color,
+   transparent:true,
+   opacity:.9
+  })
+ );
+ ring.rotation.x=tilt;
+ ring.rotation.y=.35;
+ scene.add(ring);
+ return ring;
+}
+
+const orbit1=makeOrbit(1.75,0x39cfff,1.12);
+const orbit2=makeOrbit(1.95,0x087fff,.72);
+const orbit3=makeOrbit(2.12,0xa5f4ff,1.42);
+
+// Partículas espaciales
+const count=1100;
+const positions=new Float32Array(count*3);
+
+for(let i=0;i<count;i++){
+ positions[i*3]=(Math.random()-.5)*8;
+ positions[i*3+1]=(Math.random()-.5)*8;
+ positions[i*3+2]=(Math.random()-.5)*5;
+}
+
+const particleGeometry=new THREE.BufferGeometry();
+particleGeometry.setAttribute(
+ 'position',
+ new THREE.BufferAttribute(positions,3)
+);
+
+const particles=new THREE.Points(
+ particleGeometry,
+ new THREE.PointsMaterial({
+  color:0x69dfff,
+  size:.018,
+  transparent:true,
+  opacity:.8
+ })
+);
+scene.add(particles);
+
+// Ajuste para móvil y ordenador
+function resize(){
+ const w=canvas.clientWidth;
+ const h=canvas.clientHeight;
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+// Animación continua: el planeta nunca desaparece
+let frame=0;
+
+function animate(){
+ requestAnimationFrame(animate);
+ frame+=.003;
+
+ globe.rotation.y+=.0018;
+ globe.rotation.x=.08+Math.sin(frame)*.025;
+
+ grid.rotation.y-=.0005;
+
+ orbit1.rotation.z+=.0015;
+ orbit2.rotation.z-=.001;
+ orbit3.rotation.z+=.0007;
+
+ particles.rotation.y+=.00012;
+
+ renderer.render(scene,camera);
+}
+
+animate();
+</script>
+
 </body>
 </html>
